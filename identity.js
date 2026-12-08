@@ -181,8 +181,8 @@
     if (kind === 'storefront' || kind === 'prototype') {
       showOutput(kind);
     } else {
-      const lane = kind === 'gorilla' ? 'back'
-        : curatedCommand || kind === 'mouse' || kind === 'cat' || kind === 'elephant' || Math.random() >= .36 ? 'front' : 'back';
+      const usesForeground = curatedCommand || ['mouse', 'cat', 'elephant', 'gorilla'].includes(kind);
+      const lane = usesForeground || Math.random() >= .36 ? 'front' : 'back';
       spawn(kind, lane);
       if (kind === 'duck' && !curatedCommand && animals.length < animalLimit() && Math.random() < .45) spawn('duckling', lane);
       const cooldown = species[kind].cooldown;
@@ -191,7 +191,7 @@
     lastKind = kind;
     commandLetters = 0;
     pendingCommand = null;
-    commandWait = (kind === 'mouse' && (curatedCommand || encounterDue)) ? 4.35 : random(4.28, 7.55);
+    commandWait = (kind === 'mouse' && (curatedCommand || encounterDue)) ? 4.05 : random(3.68, 6.95); //summon time
   }
 
   function showOutput(kind) {
@@ -313,7 +313,7 @@
       x: spawnX - (type === 'duckling' ? 14 : 0),
       originY: spawnY, velocity: speed * .42,
       life: 0, until: type === 'elephant' ? .81 : .48, cooldown: 0,
-      state: 'spawning', impact: null, observesUntil: 0
+      state: 'spawning', impact: null, observesUntil: 0, alertUntil: 0
     };
     element.style.transform = `translate3d(${actor.x}px, ${actor.originY - height}px, 0)`;
     (lane === 'back' ? background : foreground).append(element);
@@ -387,6 +387,8 @@
         actor.cooldown = 1;
         actor.velocity = Math.max(actor.velocity, actor.speed * 2);
         enter(actor, 'fleeing', 3);
+        actor.alertUntil = actor.life + .54;
+        actor.element.setAttribute('data-alert', '');
         if (!cat.impact) enter(cat, 'chasing', 1.35);
         return;
       }
@@ -469,6 +471,10 @@
       }
 
       actor.life += dt;
+      if (actor.alertUntil && actor.life >= actor.alertUntil) {
+        actor.element.removeAttribute('data-alert');
+        actor.alertUntil = 0;
+      }
       if (actor.observesUntil && actor.observesUntil <= worldTime) {
         actor.element.removeAttribute('data-observing');
         actor.observesUntil = 0;

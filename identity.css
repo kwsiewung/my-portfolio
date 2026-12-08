@@ -7,6 +7,7 @@
   --identity-code-call: #b4d9ca;
   --identity-code-string: #f0d4a0;
   --identity-stage-line: #84938a;
+  --identity-alert: #a92a34;
   --identity-mono: Consolas, "Liberation Mono", monospace;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -145,6 +146,15 @@
 .world-animal[data-state="curling"] .animal-svg { scale: .8 .76; clip-path: ellipse(37% 34% at 47% 64%); }
 .world-animal[data-animal="bird"]:is([data-state="idle"], [data-state="landing"]) .animal-wing { animation-play-state: paused; }
 .world-animal[data-state="fleeing"] .animal-foot, .world-animal[data-state="chasing"] .animal-foot { animation-duration: 150ms; }
+.world-animal[data-alert]::after {
+  content: "!";
+  position: absolute;
+  top: -.9em;
+  left: 52%;
+  color: var(--identity-alert);
+  font: 850 clamp(1rem, 1.65vw, 1.6rem)/1 var(--body);
+  text-shadow: 0 0 3px var(--white);
+}
 .world-spark { color: var(--identity-gold); font: bold .9rem/1 var(--identity-mono); }
 .world-crumb { width: 4px; aspect-ratio: 1; border-radius: 50%; background: var(--identity-gold); }
 @keyframes animal-step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }

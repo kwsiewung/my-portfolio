@@ -1,0 +1,191 @@
+/* Identity: shared photographic registration, independent ghost image and depth lanes. */
+:root {
+  --identity-ink: #182c30;
+  --identity-panel: #18292e;
+  --identity-sage: #d9dfd2;
+  --identity-gold: #82602d;
+  --identity-code-call: #b4d9ca;
+  --identity-code-string: #f0d4a0;
+  --identity-stage-line: #84938a;
+  --identity-mono: Consolas, "Liberation Mono", monospace;
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.opening-copy .opening-role {
+  display: grid;
+  align-items: end;
+  width: clamp(218px, 28vw, 440px);
+  min-height: 2.45em;
+  color: var(--gold);
+  font: 650 clamp(1.22rem, 2.3vw, 2.18rem)/1.12 var(--body);
+  text-shadow: 0 2px 14px var(--deep);
+}
+.opening-role-visual { display: block; }
+.role-caret, .editor-caret { display: inline-block; width: 2px; height: .82em; margin-left: .17em; background: currentColor; vertical-align: -.02em; }
+.has-chapter-motion .role-caret, .has-chapter-motion .editor-caret { animation: caret-breath 1.04s ease-in-out infinite alternate paused; }
+[data-motion-visible] .role-caret, [data-motion-visible] .editor-caret { animation-play-state: running !important; }
+@keyframes caret-breath { to { opacity: .16; } }
+
+.identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 42px);
+  padding-block: clamp(58px, 8.1vw, 125px) 44px;
+  background: var(--identity-sage);
+  color: var(--identity-ink);
+  overflow: clip;
+}
+.identity-ghost { position: absolute; z-index: -2; inset: 0; overflow: clip; pointer-events: none; }
+.identity-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 37%;
+  opacity: .18;
+  filter: saturate(.38);
+  mask-image: linear-gradient(102deg, var(--white) 0 28%, transparent 83%);
+}
+.identity::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(94deg, transparent 21%, var(--identity-sage) 85%);
+}
+.identity-geometry { position: absolute; z-index: -1; inset: 0; overflow: clip; pointer-events: none; }
+.identity-geometry span:first-child {
+  position: absolute; inset: 14% 7% auto auto; width: clamp(105px, 23vw, 340px); aspect-ratio: 1;
+  border: 1px solid var(--identity-stage-line); border-radius: 50%; opacity: .42;
+}
+.identity-geometry span:first-child::after { content: ""; position: absolute; inset: 12%; border: 1px solid var(--identity-stage-line); transform: rotate(38deg); }
+.identity-geometry span:nth-child(2) { position: absolute; left: -5%; top: 12%; width: 49%; height: 1px; rotate: -15deg; background: var(--identity-stage-line); opacity: .48; }
+.identity-geometry span:nth-child(3) {
+  position: absolute; right: 6%; bottom: 13%; width: 32px; aspect-ratio: 1;
+  background: radial-gradient(circle at 16% 21%, var(--identity-gold) 0 1px, transparent 2px), radial-gradient(circle at 67% 43%, var(--identity-gold) 0 1px, transparent 2px), radial-gradient(circle at 30% 75%, var(--identity-gold) 0 1px, transparent 2px);
+}
+.identity-portrait { position: relative; z-index: 2; margin: 0; min-width: 0; }
+.identity-photo-group {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1280 / 853;
+  transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0);
+  transition: transform 450ms var(--ease-out);
+}
+.identity-photo-group img { position: absolute; display: block; height: auto; }
+.identity-scenery {
+  inset: 0;
+  width: 100%;
+}
+/* Isotropic registration against the face in the original 1280 × 853 photograph. */
+.identity-cutout { top: 16.5%; left: 6.3%; width: 78.7%; }
+.identity-copy { z-index: 4; }
+.identity h2 { font-size: clamp(2.65rem, 5.7vw, 6.2rem); letter-spacing: -.067em; }
+.identity-copy h2 > span { display: block; overflow: clip; padding-bottom: .13em; margin-bottom: -.13em; }
+.identity-copy h2 > span > * { display: block; }
+.identity-copy h2 em { color: var(--identity-gold); }
+.identity-copy p { max-width: 50ch; margin-top: clamp(16px, 3vw, 34px); font-size: clamp(.99rem, 1.4vw, 1.24rem); }
+
+.identity-lab { position: relative; grid-column: 1 / -1; min-width: 0; }
+.identity-editor {
+  position: relative; z-index: 5; width: min(100%, 460px);
+  background: var(--identity-panel); color: var(--white);
+  border: 1px solid var(--dark-line);
+  font: .87rem/1.35 var(--identity-mono);
+}
+.identity-editor-head { display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--dark-line); color: var(--identity-code-call); }
+.identity-editor-body { min-height: 52px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.identity-editor code { font: inherit; overflow-wrap: anywhere; }
+.editor-method { color: var(--identity-code-call); }
+.editor-argument { color: var(--identity-code-string); }
+.editor-enter { font: inherit; color: var(--identity-code-string); border: 1px solid var(--dark-line); padding: 3px 5px; user-select: none; }
+.identity-editor[data-executing] .editor-enter { animation: editor-press 220ms var(--ease-out) both; }
+@keyframes editor-press { 40% { transform: translateY(2px) scale(.9); color: var(--identity-panel); background: var(--gold); } }
+.identity-output { position: absolute; z-index: 5; inset: 0 auto auto min(49%, 490px); width: min(30%, 270px); pointer-events: none; }
+.output-frame {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 5px; border: 1px solid var(--identity-stage-line); color: var(--identity-ink);
+  background: var(--white); font: .64rem/1.2 var(--body);
+  animation: output-build 850ms var(--ease-out) both;
+}
+.output-frame[data-kind="prototype"] { animation: output-prototype 1200ms var(--ease-out) both; }
+.output-frame strong, .output-frame p { grid-column: 1 / -1; }
+.output-frame p { padding: 2px 4px; border: 1px solid var(--line); }
+.output-frame span { min-height: 14px; background: var(--sage); border-bottom: 2px solid var(--identity-gold); }
+.output-frame img { height: 25px; object-fit: cover; object-position: center 47%; }
+.output-frame[data-kind="prototype"] span:nth-last-child(2) { background: var(--identity-code-call); }
+.output-frame[data-kind="prototype"] span:last-child { background: var(--identity-code-string); }
+.output-frame[data-exiting] { animation: output-exit 330ms var(--ease-out) both; }
+@keyframes output-build { from { transform: translateX(-18px); clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes output-prototype {
+  0% { transform: translateY(4px); clip-path: inset(0 100% 0 0); filter: grayscale(1); }
+  46% { filter: grayscale(1); }
+  100% { clip-path: inset(0); filter: none; }
+}
+@keyframes output-exit { to { opacity: 0; clip-path: polygon(8% 0, 100% 0, 100% 0, 100% 0); } }
+
+.identity-world { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.identity-world-back { z-index: 0; }
+.identity-world-front { z-index: 3; }
+.world-animal, .world-spark, .world-crumb, .world-ripple { position: absolute; top: 0; left: 0; }
+.world-animal { transform-origin: bottom center; }
+.world-ripple { width: 72px; height: 17px; margin: -8px 0 0 -36px; border: 2px solid var(--identity-gold); border-radius: 50%; }
+.animal-svg { display: block; overflow: visible; width: 100%; }
+.animal-foot, .animal-tail, .animal-ear, .animal-wing, .animal-trunk, .animal-knuckle { transform-box: fill-box; transform-origin: center; }
+.animal-foot { animation: animal-step var(--gait, 380ms) ease-in-out infinite alternate; }
+.animal-foot + .animal-foot { animation-direction: alternate-reverse; }
+.animal-knuckle { animation: animal-step var(--gait, 650ms) ease-in-out infinite alternate-reverse; }
+.world-animal[data-state="idle"] .animal-knuckle { animation-play-state: paused; }
+.world-animal[data-observing] .animal-knuckle { animation-play-state: paused; }
+.world-animal[data-gesture] .animal-knuckle { animation: animal-step 180ms ease-in-out 2 alternate; }
+.animal-tail, .animal-ear, .animal-trunk { animation: animal-tail 540ms ease-in-out infinite alternate; }
+.animal-wing { animation: animal-flap 210ms ease-in-out infinite alternate; }
+.world-animal:is([data-state="sniffing"], [data-state="eating"], [data-state="curling"], [data-state="idle"], [data-state="impactBounce"]) .animal-foot { animation-play-state: paused; }
+.world-animal:is([data-state="sniffing"], [data-state="eating"]) .animal-head { transform-box: fill-box; transform-origin: center; rotate: 13deg; translate: 0 2px; }
+.world-animal[data-state="curling"] .animal-svg { scale: .8 .76; clip-path: ellipse(37% 34% at 47% 64%); }
+.world-animal[data-animal="bird"]:is([data-state="idle"], [data-state="landing"]) .animal-wing { animation-play-state: paused; }
+.world-animal[data-state="fleeing"] .animal-foot, .world-animal[data-state="chasing"] .animal-foot { animation-duration: 150ms; }
+.world-spark { color: var(--identity-gold); font: bold .9rem/1 var(--identity-mono); }
+.world-crumb { width: 4px; aspect-ratio: 1; border-radius: 50%; background: var(--identity-gold); }
+@keyframes animal-step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes animal-tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+@keyframes animal-flap { from { transform: rotate(-38deg) scaleY(.6); } to { transform: rotate(26deg); } }
+
+[data-motion-seen].identity .identity-ghost { animation: identity-ghost-in 1120ms var(--ease-out) both; }
+[data-motion-seen].identity .identity-photo-group { animation: identity-photo-in 1220ms var(--ease-out) 210ms both; }
+[data-motion-seen].identity .identity-copy h2 > span > * { animation: identity-line-in 690ms var(--ease-out) both; animation-delay: 650ms; }
+[data-motion-seen].identity .identity-copy h2 > span:nth-child(2) > * { animation-delay: 755ms; }
+[data-motion-seen].identity .identity-copy h2 > span:nth-child(3) > * { animation-delay: 855ms; }
+[data-motion-seen].identity .identity-copy p { animation: identity-editor-in 590ms var(--ease-out) 990ms both; }
+[data-motion-seen].identity .identity-editor { animation: identity-editor-in 760ms var(--ease-out) 1160ms both; }
+.has-chapter-motion .identity-geometry span:first-child { animation: identity-rotate 26s linear infinite paused; }
+.has-chapter-motion .identity-geometry span:nth-child(3) { animation: identity-particles 13s var(--ease-out) infinite alternate paused; }
+.has-chapter-motion .identity-ghost img { animation: identity-ghost-drift 24s ease-in-out infinite alternate paused; }
+.has-chapter-motion [data-motion-visible].identity :is(.identity-geometry span, .identity-ghost img) { animation-play-state: running; }
+html[data-ambient-paused] :is(.role-caret, .editor-caret, .identity-geometry span, .animal-foot, .animal-tail, .animal-wing, .animal-ear, .animal-trunk, .animal-knuckle, .identity-ghost img) { animation-play-state: paused !important; }
+.identity:not([data-world-running]) :is(.animal-foot, .animal-tail, .animal-wing, .animal-ear, .output-frame, .editor-enter, .animal-trunk, .animal-knuckle) { animation-play-state: paused !important; }
+@keyframes identity-ghost-in { from { opacity: .1; transform: scale(1.1); } }
+@keyframes identity-photo-in { from { clip-path: polygon(0 0, 0 0, 12% 100%, 0 100%); scale: .98; } to { clip-path: polygon(0 -2%, 101% -2%, 101% 103%, 0 103%); scale: 1; } }
+@keyframes identity-ghost-drift { from { transform: scale(1.07) translateX(-1%); } to { transform: scale(1.1) translateX(1%); } }
+@keyframes identity-line-in { from { transform: translateY(105%); } }
+@keyframes identity-editor-in { from { transform: translateY(19px); opacity: .48; } }
+@keyframes identity-rotate { to { transform: rotate(360deg); } }
+@keyframes identity-particles { to { translate: -17px -12px; opacity: .55; } }
+
+@media (max-width: 760px) {
+  .identity { grid-template-columns: minmax(0, 1fr); padding-top: 40px; gap: 17px; padding-bottom: 44px; }
+  .identity-portrait { width: min(100%, 480px); }
+  .identity-copy { padding-top: 9px; }
+  .identity h2 { font-size: clamp(2.3rem, 8.6vw, 4.5rem); }
+  .identity-copy p { margin-top: 13px; }
+  .identity-lab { margin-top: 4px; min-height: 117px; }
+  .identity-editor { width: 100%; }
+  .identity-editor-body { min-height: 46px; }
+  .identity-output { inset: 78px 0 auto auto; width: 42%; max-width: 190px; }
+  .identity-ghost img { object-position: 33% center; mask-image: linear-gradient(var(--white), transparent 69%); }
+  .identity::after { background: linear-gradient(transparent 25%, var(--identity-sage) 74%); }
+  .opening-copy .opening-role { width: min(255px, 100%); }
+}
+@media (max-width: 350px) {
+  .identity-editor { font-size: .73rem; }
+}

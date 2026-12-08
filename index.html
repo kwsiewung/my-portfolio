@@ -1,352 +1,470 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected web, game and multimedia work by Kiew Sie Wung, a frontend developer and Multimedia Computing student at UNIMAS.">
+  <title>Kiew Sie Wung | Frontend & Multimedia Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="identity.css">
+  <script src="script.js" defer></script>
+  <script src="identity.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <header>
-        <h2>My Portfolio</h2>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About Me</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Kiew Sie Wung"><span class="wordmark-full">Kiew Sie Wung</span><span class="wordmark-short" aria-hidden="true">KSW</span></a>
+    <nav aria-label="Portfolio">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="motion-toggle" type="button" hidden><span class="motion-toggle-label">Pause motion</span></button>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Chapters">
+    <a href="#home"><span aria-hidden="true">01</span> Opening</a>
+    <a href="#about"><span aria-hidden="true">02</span> Identity</a>
+    <a href="#experience"><span aria-hidden="true">03</span> Experience</a>
+    <a href="#projects"><span aria-hidden="true">04</span> Works</a>
+    <a href="#skills"><span aria-hidden="true">05</span> Skills</a>
+    <a href="#leadership"><span aria-hidden="true">06</span> Leadership</a>
+    <a href="#education"><span aria-hidden="true">07</span> Education</a>
+    <a href="#contact"><span aria-hidden="true">08</span> Contact</a>
+  </nav>
+  <main id="main">
+    <section class="opening" id="home" aria-labelledby="opening-title">
+      <span class="opening-trace ambient-layer" aria-hidden="true"></span>
+      <div class="opening-type">
+        <h1 id="opening-title">Kiew Sie<br>Wung<span>.</span></h1>
+        <div class="opening-copy">
+          <p class="opening-role"><span class="visually-hidden">Frontend Developer and Multimedia Computing Student</span><span class="opening-role-visual" aria-hidden="true"><span id="opening-role-text">Frontend Developer</span><span class="role-caret"></span></span></p>
+          <a class="entry-link" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <figure class="opening-frame">
+        <div class="opening-art"><img src="images/unity1.jpg" alt="Paw Heroes concept board showing an alley puzzle and its sequence of player actions" fetchpriority="high"></div>
+        <figcaption><a href="#paw-heroes">Paw Heroes</a><span>Level concept / In development</span></figcaption>
+      </figure>
+      <a class="next-chapter" href="#about">Next chapter <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="identity section-pad" id="about" aria-labelledby="identity-title">
+      <div class="identity-ghost" aria-hidden="true"><img src="profile.jpeg" alt="" loading="lazy"></div>
+      <div class="identity-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="identity-world identity-world-back" aria-hidden="true"></div>
+      <figure class="identity-portrait">
+        <div class="identity-photo-group">
+          <img class="identity-scenery" src="profile.jpeg" alt="" width="1280" height="853" loading="lazy">
+          <!-- <img class="identity-cutout" src="images/profileRemoveBackground.png" alt="Portrait of Kiew Sie Wung" width="1536" height="1024" loading="lazy"> -->
+        </div>
+      </figure>
+      <div class="identity-world identity-world-front" aria-hidden="true"></div>
+      <div class="identity-copy">
+        <h2 id="identity-title"><span><span>From business</span></span> <span><span>interfaces to</span></span> <span><em>playable worlds.</em></span></h2>
+        <p>I started in frontend development, building interfaces for business applications in Kuching. At Universiti Malaysia Sarawak, I’m studying Multimedia Computing and exploring how software, visual design and gameplay work together.</p>
+      </div>
+      <div class="identity-lab" aria-label="Code to Life">
+        <div class="identity-editor" aria-hidden="true">
+          <div class="identity-editor-head"><span>Code to Life</span><span>studio.js</span></div>
+          <div class="identity-editor-body"><code><span class="editor-namespace">interface</span><span class="editor-method">.create</span><span class="editor-argument">("storefront");</span><span class="editor-caret"></span></code><kbd class="editor-enter">Enter</kbd></div>
+        </div>
+        <p class="visually-hidden">An illustrative code animation assembles a storefront and prototype, then brings an animated animal world to life.</p>
+        <div class="identity-output" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="experience section-pad" id="experience" aria-labelledby="experience-title">
+      <span class="chapter-seam seam-diagonal" aria-hidden="true"></span>
+      <div class="experience-lead">
+        <h2 id="experience-title">Infollective<br>Solution</h2>
+        <p>Frontend development in Kuching, Sarawak<br>March 2022 to July 2023</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2022-03">Mar to Jul 2022</time>
+          <h3>Frontend Intern</h3>
+          <p>Joined the team as an intern before continuing in a frontend development role.</p>
+        </li>
+        <li>
+          <time datetime="2022-07">Jul 2022 to Jul 2023</time>
+          <h3>Frontend Developer</h3>
+          <p>Built shipping management interfaces for quotations, bookings, delivery orders, search, filtering and status tracking. Developed task assignment, deadline and progress views for an internal system.</p>
+          <p>Used HTML, CSS, JavaScript, React and Bootstrap, and worked with backend developers using PHP, Yii2 and MySQL.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <div class="work-heading section-pad">
+        <span class="chapter-seam seam-frame" aria-hidden="true"></span>
+        <h2 id="work-title">Selected<br><em>work.</em></h2>
+        <p>Scroll through seven projects, from storefronts to playable worlds.</p>
+      </div>
+      <div class="works-track" id="all-projects">
+        <div class="works-stage">
+          <div class="works-projects">
+          <article class="work-scene scene-crafts" id="sarawak-crafts" aria-labelledby="sarawak-crafts-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/sarawakcrafts1.png" loading="lazy" alt="">
+                <img class="scene-main" src="images/sarawakcrafts1.png" loading="lazy" alt="">
+                <img class="scene-inset" src="images/sarawakcrafts2.png" loading="lazy" alt="">
+                <img class="scene-extra" src="images/sarawakcrafts4.png" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="sarawak-crafts-title" class="scene-title"><span>01</span>Sarawak Crafts</h3>
+                <p class="scene-category">E-commerce web application</p>
+                <p class="scene-intro">A storefront for Sarawak-inspired crafts.</p>
+                <p class="scene-role">Architecture, team coordination, product CRUD and admin dashboard.</p>
+                <p class="scene-highlight">Catalogue filtering, cart and administration.</p>
+                <a class="scene-details" href="#sarawak-crafts-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="sarawak-crafts-case" aria-label="Sarawak Crafts case study">
+            <div class="case-copy">
+              <p>SarawakMart is a storefront for Sarawak-inspired crafts. The project brings together product discovery, catalogue filtering, a shopping cart and an administration portal.</p>
+              <p>I set up the application architecture, coordinated development responsibilities across the team, and took primary responsibility for product CRUD and all admin dashboard functionality.</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/sarawakcrafts1.png" data-image><img src="images/sarawakcrafts1.png" loading="lazy" alt="SarawakMart storefront"><span>SarawakMart storefront</span></a>
+              <a href="images/sarawakcrafts2.png" data-image><img src="images/sarawakcrafts2.png" loading="lazy" alt="Catalogue search and filters"><span>Catalogue search and filters</span></a>
+              <a href="images/sarawakcrafts3.png" data-image><img src="images/sarawakcrafts3.png" loading="lazy" alt="Shopping cart and order summary"><span>Shopping cart and order summary</span></a>
+              <a href="images/sarawakcrafts4.png" data-image><img src="images/sarawakcrafts4.png" loading="lazy" alt="Admin dashboard"><span>Admin dashboard</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-paw" id="paw-heroes" aria-labelledby="paw-heroes-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/unity1.jpg" loading="lazy" alt="">
+                <img class="scene-main" src="images/unity1.jpg" loading="lazy" alt="">
+                <img class="scene-inset" src="images/unity2.jpg" loading="lazy" alt="">
+                <img class="scene-extra" src="images/unity3.jpg" loading="lazy" alt="">
+                <div class="scene-object"><img src="images/unity1.jpg" loading="lazy" alt=""></div>
+              </div>
+              <div class="scene-copy">
+                <h3 id="paw-heroes-title" class="scene-title"><span>02</span>Paw Heroes</h3>
+                <p class="scene-category">Unity game in development</p>
+                <p class="scene-intro">A 2D animal rescue adventure in development.</p>
+                <p class="scene-role">Four-person team lead, level design and storyboarding.</p>
+                <p class="scene-highlight">Exploration, grid puzzles and platforming.</p>
+                <p class="scene-tech">Unity / C#</p>
+                <a class="scene-details" href="#paw-heroes-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="paw-heroes-case" aria-label="Paw Heroes case study">
+            <div class="case-copy">
+              <p>Paw Heroes is a 2D animal rescue adventure in development. I lead a four-person team and oversee the concept, level design, game design document and storyboarding.</p>
+              <p>The three planned stages combine hidden-object exploration, grid-based puzzles and side-scrolling platforming. The team uses these different forms of play to build an animal rescue story.</p>
+              <p class="case-tech">Unity, C#, 2D Game Development, Level Design, UI/UX Design</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/unity1.jpg" data-image><img src="images/unity1.jpg" loading="lazy" alt="Alley rescue concept"><span>Alley rescue concept</span></a>
+              <a href="images/unity2.jpg" data-image><img src="images/unity2.jpg" loading="lazy" alt="Grid puzzle concept"><span>Grid puzzle concept</span></a>
+              <a href="images/unity3.jpg" data-image><img src="images/unity3.jpg" loading="lazy" alt="Side-scrolling concept"><span>Side-scrolling concept</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-heritage" id="shaa" aria-labelledby="shaa-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/shaa1.jpg" loading="lazy" alt="">
+                <img class="scene-main" src="images/shaa1.jpg" loading="lazy" alt="">
+                <img class="scene-inset" src="images/shaa3.jpg" loading="lazy" alt="">
+                <img class="scene-extra" src="images/shaa2.jpg" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="shaa-title" class="scene-title"><span>03</span>Sarawak Heritage Online Auction (SHAA)</h3>
+                <p class="scene-category">Database coursework</p>
+                <p class="scene-intro">Online bidding for traditional Sarawak artifacts.</p>
+                <p class="scene-role">UNIMAS database coursework team.</p>
+                <p class="scene-highlight">Auction workflows and 11 interconnected tables.</p>
+                <p class="scene-tech">PHP / MySQL / SQL</p>
+                <a class="scene-details" href="#shaa-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="shaa-case" aria-label="Sarawak Heritage Online Auction (SHAA) case study">
+            <div class="case-copy">
+              <p>Sarawak Heritage Online Auction (SHAA) is a web-based bidding system developed as a group project for our Database course at UNIMAS. The platform aims to promote Sarawak’s cultural heritage by allowing users to buy and sell traditional artifacts through online auctions.</p>
+              <p>We developed a database-driven system that includes buyer and seller management, auction listings, bidding history, order tracking, payments, and report generation. These features help users manage auction activities and view important transaction information.</p>
+              <p>Using MySQL and phpMyAdmin, we designed and managed a relational database consisting of 11 interconnected tables. The database organizes user information, auction items, bidding records, transactions, and other related data.</p>
+              <p>Through this project, we gained practical experience in database design, SQL queries, data relationships, and integrating databases with web applications.</p>
+              <p class="case-tech">HTML, CSS, PHP, MySQL, SQL, phpMyAdmin, XAMPP</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/shaa1.jpg" data-image><img src="images/shaa1.jpg" loading="lazy" alt="Sarawak Heritage Online Auction (SHAA) screenshot 1"><span>Sarawak Heritage Online Auction (SHAA) screenshot 1</span></a>
+              <a href="images/shaa2.jpg" data-image><img src="images/shaa2.jpg" loading="lazy" alt="Sarawak Heritage Online Auction (SHAA) screenshot 2"><span>Sarawak Heritage Online Auction (SHAA) screenshot 2</span></a>
+              <a href="images/shaa3.jpg" data-image><img src="images/shaa3.jpg" loading="lazy" alt="Sarawak Heritage Online Auction (SHAA) screenshot 3"><span>Sarawak Heritage Online Auction (SHAA) screenshot 3</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-sea" id="deep-sea-cleaner" aria-labelledby="deep-sea-cleaner-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/deepseacleaner2.jpg" loading="lazy" alt="">
+                <img class="scene-main" src="images/deepseacleaner2.jpg" loading="lazy" alt="">
+                <img class="scene-inset" src="images/deepseacleaner1.jpg" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="deep-sea-cleaner-title" class="scene-title"><span>04</span>Deep Sea Cleaner</h3>
+                <p class="scene-category">2D graphics game</p>
+                <p class="scene-intro">Pilot a submarine through a 2D underwater cleanup.</p>
+                <p class="scene-role">Computer Graphics coursework team.</p>
+                <p class="scene-highlight">Two levels, scoring and collision detection.</p>
+                <p class="scene-tech">C++ / OpenGL / GLUT</p>
+                <a class="scene-details" href="#deep-sea-cleaner-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="deep-sea-cleaner-case" aria-label="Deep Sea Cleaner case study">
+            <div class="case-copy">
+              <p>Deep Sea Cleaner is a 2D ocean conservation game developed as a group project for our Computer Graphics course at UNIMAS. The game was built using C++ with OpenGL and GLUT to create an interactive underwater environment.</p>
+              <p>Players control a submarine to collect underwater trash and protect marine life. The game features two levels with different challenges, encouraging players to complete their cleaning missions while avoiding obstacles.</p>
+              <p>We implemented several gameplay features, including a scoring system, collision detection, animations, and sound effects to make the game more interactive and engaging.</p>
+              <p>Through this project, we gained practical experience in 2D graphics rendering, game mechanics, and interactive game development.</p>
+              <p class="case-tech">C++, OpenGL, GLUT, SDL2, SDL_mixer, Visual Studio</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/deepseacleaner2.jpg" data-image><img src="images/deepseacleaner2.jpg" loading="lazy" alt="Deep Sea Cleaner screenshot 1"><span>Deep Sea Cleaner screenshot 1</span></a>
+              <a href="images/deepseacleaner1.jpg" data-image><img src="images/deepseacleaner1.jpg" loading="lazy" alt="Deep Sea Cleaner screenshot 2"><span>Deep Sea Cleaner screenshot 2</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-quiz" id="life-below-water" aria-labelledby="life-below-water-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/java1.jpg" loading="lazy" alt="">
+                <img class="scene-main" src="images/java1.jpg" loading="lazy" alt="">
+                <img class="scene-inset" src="images/java3.jpg" loading="lazy" alt="">
+                <img class="scene-extra" src="images/java5.jpg" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="life-below-water-title" class="scene-title"><span>05</span>SDG 14 - Life Below Water Quiz App</h3>
+                <p class="scene-category">Educational desktop app</p>
+                <p class="scene-intro">An interactive marine conservation learning app.</p>
+                <p class="scene-role">University coursework team.</p>
+                <p class="scene-highlight">Illustrated modules, quizzes and high scores.</p>
+                <p class="scene-tech">Java / Swing</p>
+                <a class="scene-details" href="#life-below-water-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="life-below-water-case" aria-label="SDG 14 - Life Below Water Quiz App case study">
+            <div class="case-copy">
+              <p>This is an interactive educational quiz application developed using Java as part of our university coursework. The application focuses on Sustainable Development Goal 14 (Life Below Water), aiming to raise awareness about marine conservation and environmental protection.</p>
+              <p>We designed a user-friendly interface with learning modules that include educational content and images. These modules allow users to learn more about marine life and environmental issues before attempting the quizzes.</p>
+              <p>Users can test their knowledge through multiple-choice and true/false questions. The application also includes a high-score feature that allows users to view their quiz results.</p>
+              <p>Through this project, we gained practical experience in Java programming, GUI design, event handling, and object-oriented programming.</p>
+              <p class="case-tech">Java, Java Swing, GUI Development, OOP</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/java1.jpg" data-image><img src="images/java1.jpg" loading="lazy" alt="SDG 14 - Life Below Water Quiz App screenshot 1"><span>SDG 14 - Life Below Water Quiz App screenshot 1</span></a>
+              <a href="images/java2.jpg" data-image><img src="images/java2.jpg" loading="lazy" alt="SDG 14 - Life Below Water Quiz App screenshot 2"><span>SDG 14 - Life Below Water Quiz App screenshot 2</span></a>
+              <a href="images/java3.jpg" data-image><img src="images/java3.jpg" loading="lazy" alt="SDG 14 - Life Below Water Quiz App screenshot 3"><span>SDG 14 - Life Below Water Quiz App screenshot 3</span></a>
+              <a href="images/java4.jpg" data-image><img src="images/java4.jpg" loading="lazy" alt="SDG 14 - Life Below Water Quiz App screenshot 4"><span>SDG 14 - Life Below Water Quiz App screenshot 4</span></a>
+              <a href="images/java5.jpg" data-image><img src="images/java5.jpg" loading="lazy" alt="SDG 14 - Life Below Water Quiz App screenshot 5"><span>SDG 14 - Life Below Water Quiz App screenshot 5</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-python" id="python-applications" aria-labelledby="python-applications-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/python1.jpg" loading="lazy" alt="">
+                <img class="scene-main" src="images/python1.jpg" loading="lazy" alt="">
+                <img class="scene-inset" src="images/python2.jpg" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="python-applications-title" class="scene-title"><span>06</span>Python GUI Applications</h3>
+                <p class="scene-category">Desktop coursework</p>
+                <p class="scene-intro">Two desktop tools for students and text encoding.</p>
+                <p class="scene-role">University coursework team.</p>
+                <p class="scene-highlight">Task assignment, reporting and character shifting.</p>
+                <p class="scene-tech">Python / Tkinter</p>
+                <a class="scene-details" href="#python-applications-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="python-applications-case" aria-label="Python GUI Applications case study">
+            <div class="case-copy">
+              <p>These are two simple desktop applications developed using Python as part of our university coursework. Both applications focus on creating interactive graphical user interfaces and applying basic programming concepts.</p>
+              <p>The first application, Smart Student Team Collaboration Platform, provides a basic interface for creating teams, assigning tasks, and viewing reports. It was designed to help students organize their group activities and manage teamwork more easily.</p>
+              <p>The second application, Group String Encoder, allows users to enter text and generate encoded results using a character-shifting algorithm. This application demonstrates basic string manipulation and user input processing.</p>
+              <p>Through these projects, we gained practical experience in Python programming, Tkinter GUI development, event handling, string manipulation, and building interactive desktop applications.</p>
+              <p class="case-tech">Python, Tkinter, GUI Development, String Manipulation</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/python1.jpg" data-image><img src="images/python1.jpg" loading="lazy" alt="Python GUI Applications screenshot 1"><span>Python GUI Applications screenshot 1</span></a>
+              <a href="images/python2.jpg" data-image><img src="images/python2.jpg" loading="lazy" alt="Python GUI Applications screenshot 2"><span>Python GUI Applications screenshot 2</span></a>
+            </div>
+            </section>
+          </article>
+          <article class="work-scene scene-portfolio" id="personal-portfolio" aria-labelledby="personal-portfolio-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/portfolio1.png" loading="lazy" alt="">
+                <img class="scene-main" src="images/portfolio1.png" loading="lazy" alt="">
+                <img class="scene-inset" src="images/portfolio2.png" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="personal-portfolio-title" class="scene-title"><span>07</span>Personal Portfolio</h3>
+                <p class="scene-category">Personal website</p>
+                <p class="scene-intro">The responsive first edition of this website.</p>
+                <p class="scene-role">Individual design and development.</p>
+                <p class="scene-highlight">Project browsing and responsive layouts.</p>
+                <p class="scene-tech">HTML / CSS / JavaScript</p>
+                <a class="scene-details" href="#personal-portfolio-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="personal-portfolio-case" aria-label="Personal Portfolio case study">
+            <div class="case-copy">
+              <p>This is my personal portfolio website, developed using HTML, CSS, and JavaScript. The website introduces my educational background, technical skills, working experience, and projects.</p>
+              <p>I designed the website with a simple dark theme and a responsive layout to make it easy for visitors to navigate and explore my work.</p>
+              <p>Through this project, I practised frontend development, CSS styling, JavaScript interactions, and responsive web design.</p>
+              <p class="case-tech">HTML, CSS, JavaScript</p>
+            </div>
+            <div class="case-gallery">
+              <a href="images/portfolio1.png" data-image><img src="images/portfolio1.png" loading="lazy" alt="Personal Portfolio screenshot 1"><span>Personal Portfolio screenshot 1</span></a>
+              <a href="images/portfolio2.png" data-image><img src="images/portfolio2.png" loading="lazy" alt="Personal Portfolio screenshot 2"><span>Personal Portfolio screenshot 2</span></a>
+            </div>
+            </section>
+          </article>
+          </div>
+          <div class="works-meter" hidden>
+            <div class="works-current" aria-hidden="true">
+              <span class="works-count">01 / 07</span>
+              <span class="works-name">Sarawak Crafts</span>
+            </div>
+            <div class="works-progress" aria-hidden="true"><span></span></div>
+            <label class="works-jump">Jump to project
+              <select aria-label="Jump to project">
+                <option value="sarawak-crafts">Sarawak Crafts</option>
+                <option value="paw-heroes">Paw Heroes</option>
+                <option value="shaa">Sarawak Heritage Online Auction (SHAA)</option>
+                <option value="deep-sea-cleaner">Deep Sea Cleaner</option>
+                <option value="life-below-water">SDG 14 - Life Below Water Quiz App</option>
+                <option value="python-applications">Python GUI Applications</option>
+                <option value="personal-portfolio">Personal Portfolio</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities section-pad" id="skills" aria-labelledby="skills-title">
+      <span class="chapter-seam seam-pixels" aria-hidden="true"></span>
+      <div class="skills-orbit" aria-hidden="true"><span class="ambient-layer"></span></div>
+      <h2 id="skills-title">What I build</h2>
+      <div class="capability-list">
+        <article><h3>Interfaces</h3><p>HTML, CSS, JavaScript, React, Bootstrap and responsive web design.</p><a class="line-link" href="#sarawak-crafts">See Sarawak Crafts <span aria-hidden="true">↘</span></a></article>
+        <article><h3>Games & graphics</h3><p>Unity level design and storyboarding, plus C++, OpenGL and GLUT for 2D graphics.</p><a class="line-link" href="#deep-sea-cleaner">See Deep Sea Cleaner <span aria-hidden="true">↘</span></a></article>
+        <article><h3>Applications & data</h3><p>Java Swing, Python and Tkinter, PHP, SQL and MySQL. I’ve also worked with Android Studio, Figma, Git and GitHub.</p><a class="line-link" href="#shaa">See the auction system <span aria-hidden="true">↘</span></a></article>
+      </div>
+    </section>
+
+    <section class="leadership section-pad" id="leadership" aria-labelledby="leadership-title">
+      <span class="chapter-seam seam-orbit" aria-hidden="true"></span>
+      <div class="leadership-film" aria-hidden="true">
+        <div class="leadership-film-row">
+          <div class="leadership-film-track">
+            <div class="leadership-film-sequence">
+              <img src="images/leadership-film/photo-1.webp" alt="" loading="lazy" decoding="async" fetchpriority="high">
+              <img src="images/leadership-film/photo-6.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-3.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-7.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-2.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-4.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-5.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="leadership-film-row">
+          <div class="leadership-film-track">
+            <div class="leadership-film-sequence">
+              <img src="images/leadership-film/photo-4.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-2.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-5.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-1.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-7.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-6.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-3.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="leadership-film-row">
+          <div class="leadership-film-track">
+            <div class="leadership-film-sequence">
+              <img src="images/leadership-film/photo-3.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-7.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-6.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-5.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-4.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-1.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/leadership-film/photo-2.webp" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <h2 id="leadership-title">
+        <span class="leadership-title-line"><span>Beyond</span></span>
+        <span class="leadership-title-line"><span>development.</span></span>
+      </h2>
+      <div class="leadership-stories">
+        <article><h3>Chinese Cultural Association</h3><p>Vice President (External Affairs), UNIMAS, 2025 to 2026. Coordinated external communications and supported event planning, sponsorship and cross-team collaboration.</p></article>
+        <article><h3>Lantern Night 2026</h3><p>Vice Chairperson. Co-organised a campus market with 36 organising committee members, 60 event staff and 46 booths.</p></article>
+        <article><h3>Community Service Project 2026</h3><p>Chairperson. Led an initiative involving 35 volunteers with The Salvation Army Children Centre, coordinating logistics and volunteer responsibilities.</p></article>
+      </div>
+    </section>
+
+    <section class="education section-pad" id="education" aria-labelledby="education-title">
+      <span class="chapter-seam seam-education" aria-hidden="true"></span>
+      <div class="education-rules" aria-hidden="true"><span class="ambient-layer"></span></div>
+      <h2 id="education-title">Education</h2>
+      <div class="education-list">
+        <article><p>Oct 2024 to Jul 2028 (expected)</p><h3>Universiti Malaysia Sarawak</h3><p>Bachelor in Computer Science (Multimedia Computing) with Honours</p><p>CGPA 3.64 / 4.00 · Dean’s List across multiple semesters</p></article>
+        <article><p>Jun 2019 to Oct 2022</p><h3>Politeknik Kuching Sarawak</h3><p>Diploma in Information Technology (Digital Technology)</p><p>CGPA 3.79 / 4.00 · Industrial Training: Excellent</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing section-pad" id="contact">
+    <span class="chapter-seam seam-gold" aria-hidden="true"></span>
+    <div class="closing-orbit" aria-hidden="true"><span class="ambient-layer"></span></div>
+    <h2>Let’s work<br>together.</h2>
+    <div class="contact-info">
+      <p>Available for industrial training<br><strong>1 February to 16 July 2027</strong></p>
+      <a class="email" href="mailto:kwsiewung@gmail.com">kwsiewung@gmail.com</a>
+      <div class="contact-actions">
+        <a href="https://github.com/kwsiewung">GitHub</a>
+        <a href="https://www.linkedin.com/in/ksw0999-siewung/">LinkedIn</a>
+        <button class="copy-email" type="button" hidden>Copy email</button>
+      </div>
+      <p class="copy-status" aria-live="polite"></p>
+    </div>
+    <a class="back-top line-link" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog class="dossier" aria-labelledby="dossier-title">
+    <header class="dossier-header">
+      <p>Project case study</p>
+      <form method="dialog"><button class="dossier-control" type="submit" autofocus>Close <span aria-hidden="true">&times;</span></button></form>
     </header>
-
-    <main>
-        <!-- Home -->
-        <section id="home">
-
-            <!-- Left Side: Introduction -->
-            <div class="home-text">
-                <h1>Hello, I'm <span>Kiew Sie Wung</span></h1>
-
-                <h2>I am a <span id="typingText"></span></h2>
-
-                <p>Welcome to my personal portfolio website!</p>
-
-                <a href="#about" class="button">Learn More About Me</a>
-
-                <p id="clock"></p>
-            </div>
-
-            <!-- Right Side: Profile Photo -->
-            <div class="home-image">
-                <img class="profile-photo" src="profile.jpeg" alt="My Profile Photo">
-            </div>
-
-        </section>
-
-        <!-- About Me -->
-        <section id="about" class="section">
-            <div class="container">
-
-                <h2 class="section-title">About <span>Me</span></h2>
-
-                <div class="about-content">
-
-                    <h3>Multimedia Computing Student & Frontend Developer</h3>
-
-                    <p>
-                        Hi! I'm currently studying Multimedia Computing at
-                        <strong>Universiti Malaysia Sarawak (UNIMAS)</strong>.
-                        I graduated with a Diploma in Information Technology
-                        (Digital Technology) from Politeknik Kuching Sarawak.
-                    </p>
-
-                    <p>
-                        After completing my diploma, I joined
-                        <strong>Infollective Solution Company</strong> in Kuching
-                        as an intern and continued working as a
-                        <strong>Frontend Developer for over a year</strong>.
-                    </p>
-
-                    <p>
-                        During my working experience, I learned how to develop
-                        web applications, collaborate with team members,
-                        and integrate frontend interfaces with backend systems.
-                    </p>
-
-                    <p>
-                        I have experience using HTML, CSS, JavaScript, Python,
-                        Java, and PHP. I have also worked with MySQL, XAMPP,
-                        Yii Framework, React.js, and Android Studio.
-                    </p>
-
-                    <p>
-                        Currently, I am continuing my studies to improve my
-                        programming skills and explore new technologies.
-                    </p>
-
-                    <!-- Experience Highlights -->
-                    <div class="about-highlights">
-
-                        <div class="highlight-card">
-                            <h3>🎓 Diploma</h3>
-                            <p>Information Technology</p>
-                        </div>
-
-                        <div class="highlight-card">
-                            <h3>💼 1+ Year</h3>
-                            <p>Frontend Developer</p>
-                        </div>
-
-                        <div class="highlight-card">
-                            <h3>💻 Full Stack</h3>
-                            <p>Development Experience</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- My Skills -->
-        <section id="skills">
-
-            <h2>My <span>Skills</span></h2>
-
-            <p class="skills-intro">
-                Technologies and tools I have worked with
-                through academic projects and professional experience.
-            </p>
-
-            <div class="skills-container">
-
-                <!-- Frontend Development -->
-                <div class="skill-card">
-                    <h3>💻 Frontend Development</h3>
-                    <div class="skill-list">
-                        <div>HTML</div>
-                        <div>CSS</div>
-                        <div>JavaScript</div>
-                        <div>React.js</div>
-                        <div>Responsive Design</div>
-                    </div>
-                </div>
-
-                <!-- Backend & Programming -->
-                <div class="skill-card">
-                    <h3>⚙️ Backend & Programming</h3>
-
-                    <div class="skill-list">
-                        <div>PHP</div>
-                        <div>Python</div>
-                        <div>Java</div>
-                        <div>C++</div>
-                        <div>C#</div>
-                        <div>Yii Framework</div>
-                    </div>
-                </div>
-
-                <!-- Database Development -->
-                <div class="skill-card">
-                    <h3>🗄️ Database Development</h3>
-
-                    <div class="skill-list">
-                        <div>MySQL</div>
-                        <div>SQL</div>
-                        <div>phpMyAdmin</div>
-                        <div>XAMPP</div>
-                    </div>
-                </div>
-
-                <!-- Game Development -->
-                <div class="skill-card">
-                    <h3>🎮 Game Development</h3>
-
-                    <div class="skill-list">
-                        <div>Unity</div>
-                        <div>OpenGL</div>
-                        <div>GLUT</div>
-                        <div>SDL2</div>
-                        <div>SDL_mixer</div>
-                    </div>
-                </div>
-
-                <!-- UI/UX & Application Development -->
-                <div class="skill-card">
-                    <h3>🎨 UI/UX & Application</h3>
-
-                    <div class="skill-list">
-                        <div>Java Swing</div>
-                        <div>Tkinter</div>
-                        <div>GUI Design</div>
-                        <div>UI/UX Design</div>
-                        <div>Android Studio</div>
-                    </div>
-                </div>
-
-                <!-- Development Skills -->
-                <div class="skill-card">
-                    <h3>🛠️ Development Skills</h3>
-
-                    <div class="skill-list">
-                        <div>OOP</div>
-                        <div>Event Handling</div>
-                        <div>Debugging</div>
-                        <div>Team Collaboration</div>
-                        <div>Frontend-Backend Integration</div>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-
-            <h2>My <span>Projects</span></h2>
-            <p class="projects-intro">
-                Scroll and click on a project to view more details.
-            </p>
-
-            <!-- Main Gallery Box -->
-            <div class="project-gallery">
-
-                <h3>My Project Collection</h3>
-
-                <div class="project-slider">
-
-                    <!-- Left Arrow -->
-                    <button class="scroll-btn left"
-                            onclick="scrollProjects(-1)"
-                            aria-label="Scroll projects left">
-                        &#10094;
-                    </button>
-
-                    <div class="project-scroll" id="projectScroll">
-
-                        <button class="project-card" onclick="openProject(0)">
-                            <img src="images/portfolio1.png" alt="Portfolio">
-                            <h4>Personal Portfolio</h4>
-                        </button>
-
-                        <button class="project-card" onclick="openProject(1)">
-                            <img src="images/java1.jpg" alt="JavaQuizSystem">
-                            <h4>SDG 14 - Life Below Water Quiz App</h4>
-                        </button>
-
-                        <button class="project-card" onclick="openProject(2)">
-                            <img src="images/shaa1.jpg" alt="SHAA online auction system homepage">
-                            <h4>Sarawak Heritage Online Auction (SHAA)</h4>
-                        </button>
-
-                        <button class="project-card" onclick="openProject(3)">
-                            <img src="images/unity1.jpg" alt="UnityProject">
-                            <h4>Stray Animal Rescue – 2D Adventure Game</h4>
-                        </button>
-
-                        <button class="project-card" onclick="openProject(4)">
-                            <img src="images/deepseacleaner2.jpg" alt="DeepSeaCleaner">
-                            <h4>Deep Sea Cleaner</h4>
-                        </button>
-
-                        <button class="project-card" onclick="openProject(5)">
-                            <img src="images/python1.jpg" alt="PythonApps">
-                            <h4>Python GUI Applications</h4>
-                        </button>
-
-                    </div>
-
-                    <!-- Right Arrow -->
-                    <button class="scroll-btn right"
-                            onclick="scrollProjects(1)"
-                            aria-label="Scroll projects right">
-                        &#10095;
-                    </button>
-                </div>
-
-                <p class="scroll-hint">← Scroll to explore more →</p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Project Popup -->
-        <dialog id="projectPopup" class="project-popup">
-
-            <button class="close-btn"
-                    onclick="closeProject()"
-                    aria-label="Close project details">
-                &times;
-            </button>
-
-            <h2 id="popupTitle"></h2>
-
-            <!-- Individual Project Images -->
-            <div class="popup-gallery">
-
-                <button onclick="changeImage(-1)"
-                        aria-label="Previous image">
-                    &#10094;
-                </button>
-
-                <img id="popupImage" alt="Project Screenshot">
-
-                <button onclick="changeImage(1)"
-                        aria-label="Next image">
-                    &#10095;
-                </button>
-
-            </div>
-
-            <p id="imageCounter"></p>
-
-            <!-- Description Below -->
-            <div class="popup-info">
-                <h3>Project Description</h3>
-                <div id="popupDescription"></div>
-                <p id="popupTech"></p>
-            </div>
-
-        </dialog>
-
-        <!-- Contact Section -->
-        <section id="contact">
-
-            <h2>Contact <span>Me</span></h2>
-
-            <p class="contact-intro">
-                Feel free to contact me if you would like
-                to connect or learn more about my work.
-            </p>
-
-            <div class="contact-container">
-
-                <h3>Let's Get in Touch!</h3>
-
-                <p>
-                    I am always happy to connect with
-                    other developers and learn new things.
-                </p>
-
-                <a href="mailto:kwsiewung@gmail.com"
-                class="button">
-                    Send Me an Email
-                </a>
-
-            </div>
-
-        </section>
-    </main>
-</body>
-
-    <footer>
-        <p>Kiew Sie Wung. My Personal Portfolio.</p>
-    </footer>
-
-    <button id="topButton" type="button" aria-label="Back to top" title="Back to top">↑</button>
-    <script src="script.js"></script>
+    <div class="dossier-body">
+      <div class="dossier-intro">
+        <p class="dossier-category"></p>
+        <h2 id="dossier-title"></h2>
+      </div>
+      <figure class="dossier-viewer">
+        <button class="dossier-image-button" type="button" aria-label="Enlarge screenshot" aria-pressed="false"><img src="images/unity1.jpg" alt=""></button>
+        <figcaption>
+          <button class="dossier-control" type="button" data-step="-1">Previous</button>
+          <p class="dossier-caption" aria-live="polite"></p>
+          <button class="dossier-control" type="button" data-step="1">Next</button>
+        </figcaption>
+      </figure>
+      <div class="dossier-thumbs" aria-label="Screenshots"></div>
+      <div class="dossier-text"><h3>Project overview</h3><div class="dossier-copy"></div></div>
+    </div>
+  </dialog>
 </body>
 </html>

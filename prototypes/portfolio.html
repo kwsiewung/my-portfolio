@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiew Sie Wung | Portfolio concepts</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #5889e8; outline-offset: 4px; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p, figure { margin: 0; }
+    p { line-height: 1.55; }
+    .page { background: var(--paper); color: var(--ink); min-height: 100vh; padding-bottom: 95px; }
+    .frame { width: min(100% - 8vw, 1350px); margin-inline: auto; }
+    .mast { min-height: 67px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+    .mast strong { font-size: 15px; }
+    .mast nav { display: flex; gap: clamp(14px, 3vw, 36px); }
+    .mast a { font-size: 14px; text-decoration: none; }
+    .mast a:hover, .links a:hover { text-decoration: underline; }
+    .action { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 8px 17px; border: 1px solid currentColor; background: transparent; color: inherit; text-decoration: none; }
+    .action:hover { background: var(--ink); color: var(--paper); }
+    .solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+    .cover { --paper: #141916; --ink: #f7f0df; --line: #4d5145; --accent: #9c5437; }
+    .cover-intro { padding: clamp(30px, 4vw, 58px) 0 24px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 22px; }
+    .cover h1 { font: 400 clamp(46px, 7.7vw, 115px)/.9 Georgia, serif; letter-spacing: -.075em; }
+    .cover-intro p { max-width: 34ch; }
+    .cover-stage { position: relative; isolation: isolate; background: #352924; overflow: hidden; }
+    .cover-stage img { aspect-ratio: 2.75; object-fit: cover; object-position: center 44%; }
+    .cover-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, #100c0a 100%); pointer-events: none; }
+    .cover-caption { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: clamp(15px, 3vw, 38px); color: #fff4df; }
+    .cover-caption h2 { font: 400 clamp(29px, 6vw, 88px)/.95 Georgia, serif; letter-spacing: -.05em; }
+    .cover-caption p { margin-bottom: 6px; font-size: 13px; }
+    .cover-caption .cover-role { margin: 9px 0 0; max-width: 45ch; font-size: 15px; }
+    .work-switch { display: flex; border-block: 1px solid var(--line); }
+    .work-switch button { flex: 1; border: 0; padding: 14px 8px; min-height: 48px; color: inherit; background: transparent; }
+    .work-switch button[aria-pressed="true"] { box-shadow: inset 0 -3px #e9bc86; color: #f7d1a3; }
+    .gallery { --paper: #f1ebe4; --ink: #351b1b; --line: #b6a398; --accent: #7d2c26; }
+    .gallery-intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: end; padding: clamp(32px, 5vw, 72px) 0 28px; }
+    .gallery h1 { font: 400 clamp(44px, 7vw, 113px)/.9 Georgia, serif; letter-spacing: -.075em; }
+    .gallery-works { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(12px, 2.6vw, 38px); align-items: start; }
+    .exhibit:nth-child(2) { margin-top: clamp(0px, 5vw, 76px); }
+    .exhibit-media { display: block; padding: 0; background: var(--ink); color: var(--paper); border: 0; width: 100%; overflow: hidden; }
+    .exhibit-media img { aspect-ratio: 1.62; object-fit: cover; transition: transform 220ms ease-out; }
+    .exhibit:nth-child(2) img { aspect-ratio: 1.24; }
+    @media (hover: hover) { .exhibit-media:hover img { transform: scale(1.035); } }
+    .exhibit figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 13px; align-items: start; }
+    .exhibit h2 { font: 400 clamp(24px, 4vw, 52px)/1 Georgia, serif; letter-spacing: -.04em; }
+    .exhibit p { margin-top: 5px; font-size: 14px; }
+    .index { --paper: #e5eceb; --ink: #142b32; --line: #a7b8b9; --accent: #285c70; }
+    .index-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.55fr); gap: clamp(25px, 6vw, 90px); padding-top: clamp(28px, 5vw, 66px); }
+    .index-profile { border-top: 5px solid var(--ink); padding-top: 17px; }
+    .index-profile h1 { font-size: clamp(39px, 5.4vw, 82px); line-height: .96; letter-spacing: -.085em; }
+    .index-profile p { margin: 18px 0; max-width: 32ch; }
+    .index-list > h2 { font-size: 14px; font-weight: normal; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .index-list details { border-bottom: 1px solid var(--line); }
+    .index-list summary { padding: 17px 0; cursor: pointer; font-size: clamp(20px, 3vw, 37px); font-weight: bold; letter-spacing: -.045em; }
+    .index-list summary span { display: block; font-size: 13px; font-weight: normal; letter-spacing: normal; margin: 5px 0 0 1em; }
+    .entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; padding: 0 0 17px; }
+    .entry p { font-size: 14px; margin-bottom: 12px; }
+    .entry img { aspect-ratio: 1.8; object-fit: cover; }
+    .context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(22px, 5vw, 68px); margin-top: clamp(32px, 6vw, 80px); border-top: 1px solid var(--line); padding-top: 23px; }
+    .context h2 { font-size: 21px; margin-bottom: 10px; }
+    .context p + p { margin-top: 8px; }
+    .archive { margin-top: clamp(38px, 6vw, 82px); }
+    .archive h2 { font: 400 clamp(34px, 5vw, 68px)/1 Georgia, serif; letter-spacing: -.05em; margin-bottom: 18px; }
+    .archive ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .archive li { border-bottom: 1px solid var(--line); }
+    .archive button { width: 100%; color: inherit; background: transparent; border: 0; text-align: left; padding: 11px 0; display: grid; grid-template-columns: 85px minmax(0, 1fr) minmax(0, .55fr); gap: 15px; align-items: center; }
+    .archive button:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+    .archive img { aspect-ratio: 1.6; object-fit: cover; }
+    .archive strong { font-size: clamp(15px, 2.2vw, 25px); }
+    .archive span { font-size: 14px; line-height: 1.35; }
+    .bio { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .bio img { aspect-ratio: 1; object-fit: cover; }
+    .dialog-tech { margin-bottom: 15px; font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+    .links a { text-underline-offset: 4px; }
+    dialog { width: min(920px, 94%); max-height: 88dvh; padding: clamp(15px, 3vw, 30px); border: 1px solid #8a847a; background: #faf6ef; color: #1e2523; }
+    dialog::backdrop { background: #141916c7; }
+    .dialog-top { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
+    .dialog-top h2 { font: 400 clamp(26px, 6vw, 54px)/1 Georgia, serif; letter-spacing: -.04em; }
+    .dialog-close, .image-control { background: #faf6ef; color: #1e2523; border: 1px solid #8a847a; min-height: 44px; padding: 6px 12px; }
+    .dialog-copy { margin-block: 12px 17px; max-width: 70ch; }
+    .dialog-photo { height: clamp(155px, 48vh, 435px); object-fit: contain; background: #e4ded3; }
+    .image-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .image-nav p { text-align: center; font-size: 13px; }
+    @media (max-width: 650px) {
+      .mast { min-height: 58px; gap: 8px; }
+      .mast nav { gap: 12px; }
+      .cover-intro { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+      .archive button { grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; }
+      .archive img { grid-row: span 2; }
+      .archive span { grid-column: 2; }
+      .cover-stage img { aspect-ratio: 1.8; object-fit: contain; }
+      .cover-stage::after { content: none; }
+      .cover-caption { position: relative; align-items: start; flex-direction: column; }
+      .gallery-intro, .gallery-works, .index-layout, .context { grid-template-columns: minmax(0, 1fr); }
+      .exhibit:nth-child(2) { margin-top: 13px; }
+      .exhibit:nth-child(2) img { aspect-ratio: 1.62; }
+      .entry { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .exhibit-media img, .proto-picker-item { transition: none !important; }
+      .exhibit-media:hover img, .proto-picker-item:active { transform: none !important; }
+    }
+    .proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The slide is enabled only after first paint (data-ready), so load doesn't animate. */
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+
+.proto-picker-item {
+  position: relative; /* sits above the highlight */
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+  </style>
+</head>
+<body>
+  <main id="stage"></main>
+  <noscript><p>Enable JavaScript to compare the three portfolio concepts.</p></noscript>
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="dialog-close">Close</button></form>
+    </div>
+    <p class="dialog-copy"></p>
+    <p class="dialog-tech"></p>
+    <figure>
+      <img class="dialog-photo" alt="">
+      <figcaption class="image-nav">
+        <button class="image-control" data-offset="-1">Previous</button>
+        <p aria-live="polite"></p>
+        <button class="image-control" data-offset="1">Next</button>
+      </figcaption>
+    </figure>
+  </dialog>
+  <nav class="proto-picker" aria-label="Prototype variants">
+    <span class="proto-picker-highlight" aria-hidden="true"></span>
+    <button class="proto-picker-item" data-active aria-current="true">Cover</button>
+    <button class="proto-picker-item">Gallery</button>
+    <button class="proto-picker-item">Index</button>
+  </nav>
+  <script>
+    const projects = [
+      {
+        title: 'Sarawak Crafts',
+        coverRole: 'Application architecture, product CRUD and admin dashboard.',
+        role: 'Architecture, product management and admin dashboard',
+        type: 'E-commerce web application',
+        copy: 'I set up the application architecture, coordinated development responsibilities across the team, and led development of product CRUD and all admin dashboard functionality.',
+        images: [
+          ['sarawakcrafts1.png', 'SarawakMart storefront'],
+          ['sarawakcrafts2.png', 'Product catalogue and filters'],
+          ['sarawakcrafts3.png', 'Shopping cart and order summary'],
+          ['sarawakcrafts4.png', 'Admin dashboard']
+        ]
+      },
+      {
+        title: 'Paw Heroes',
+        coverRole: 'Four-person team lead, level design and storyboarding.',
+        role: 'Team lead, level design and storyboarding',
+        type: '2D Unity game in development',
+        tech: 'Unity, 2D game design',
+        copy: 'I lead a four-person team developing a 2D animal rescue game. I oversee the concept, level design, game design document and storyboarding across three planned gameplay stages.',
+        images: [
+          ['unity1.jpg', 'Paw Heroes gameplay and concept visuals'],
+          ['unity2.jpg', 'Paw Heroes project screenshot'],
+          ['unity3.jpg', 'Paw Heroes project screenshot']
+        ]
+      }
+    ];
+    const imageSet = (files, caption) => files.map((file, i) => [file, `${caption} ${i + 1}`]);
+    projects.push(
+      {
+        title: 'Sarawak Heritage Online Auction',
+        type: 'Database coursework',
+        role: 'Team project',
+        tech: 'PHP, MySQL, SQL, HTML, CSS, phpMyAdmin, XAMPP',
+        copy: 'A team-built auction system for traditional Sarawak artifacts. The project covered listings, bids, order tracking, payments and reporting, supported by a relational database of 11 interconnected tables.',
+        images: imageSet(['shaa1.jpg', 'shaa2.jpg', 'shaa3.jpg'], 'Auction system screenshot')
+      },
+      {
+        title: 'Deep Sea Cleaner',
+        type: '2D graphics game',
+        role: 'Team member',
+        tech: 'C++, OpenGL, GLUT, SDL2, SDL_mixer',
+        copy: 'A two-level ocean conservation game in which players steer a submarine to collect underwater trash and avoid obstacles. The team implemented scoring, collision detection, animation and sound.',
+        images: imageSet(['deepseacleaner2.jpg', 'deepseacleaner1.jpg'], 'Deep Sea Cleaner screenshot')
+      },
+      {
+        title: 'SDG 14: Life Below Water Quiz',
+        type: 'Educational desktop app',
+        role: 'Team project',
+        tech: 'Java, Swing',
+        copy: 'A marine conservation learning app with illustrated learning modules, multiple-choice and true-or-false questions, and a high-score screen.',
+        images: imageSet(['java1.jpg', 'java2.jpg', 'java3.jpg', 'java4.jpg', 'java5.jpg'], 'Quiz application screenshot')
+      },
+      {
+        title: 'Python GUI Applications',
+        type: 'Desktop coursework',
+        role: 'Team projects',
+        tech: 'Python, Tkinter',
+        copy: 'Two coursework applications: a student collaboration tool for team creation, task assignment and reports, and a string encoder that applies a character-shifting algorithm.',
+        images: [['python1.jpg', 'Student collaboration application'], ['python2.jpg', 'String encoder application']]
+      },
+      {
+        title: 'Personal Portfolio',
+        type: 'Personal website',
+        role: 'Individual developer',
+        tech: 'HTML, CSS, JavaScript, GitHub Pages',
+        copy: 'My first portfolio brings project screenshots, skills and experience together in a responsive static site with a gallery and project details.',
+        images: imageSet(['portfolio1.png', 'portfolio2.png'], 'Original portfolio screenshot')
+      }
+    );
+
+    const introduction = 'Frontend developer and Multimedia Computing student at UNIMAS.';
+    const projectImage = (project) => {
+      const [file, alt] = project.images[0];
+      return `<img src="../images/${file}" alt="${alt}">`;
+    };
+    const mast = `<header class="mast"><strong>Kiew Sie Wung</strong><nav aria-label="Portfolio"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>`;
+    const context = `<section class="context" aria-label="Background">
+      <article id="experience"><h2>Frontend experience</h2><p><strong>Infollective Solution</strong> / March 2022–July 2023</p><p>Intern from March to July 2022, then Frontend Developer through July 2023. Built shipping interfaces for quotations, bookings, delivery orders, search, filtering and status tracking. Also built task assignment, deadline and progress views and collaborated with a PHP, Yii2 and MySQL backend team.</p></article>
+      <article class="bio"><img src="../profile.jpeg" alt="Portrait of Kiew Sie Wung" loading="lazy"><div><h2>Education</h2><p><strong>UNIMAS</strong> / Computer Science (Multimedia Computing) with Honours, expected July 2028. CGPA 3.64/4.00 and Dean’s List across multiple semesters.</p><p><strong>Politeknik Kuching Sarawak</strong> / Diploma in Information Technology (Digital Technology), 2019–2022. CGPA 3.79/4.00.</p></div></article>
+      <article><h2>Technical capabilities</h2><p><strong>Frontend</strong> / JavaScript, React, Bootstrap and responsive design.</p><p><strong>Applications and graphics</strong> / Java, Python, PHP, C/C++, Unity, OpenGL and Android Studio.</p><p><strong>Tools and data</strong> / MySQL, Git, GitHub and Figma.</p></article>
+      <article><h2>Leadership</h2><p><strong>UNIMAS Chinese Cultural Association</strong> / Vice President (External Affairs), 2025–2026.</p><p>Co-organised Lantern Night 2026 as Vice Chairperson. As Community Service Project Chairperson, coordinated an initiative involving 35 volunteers with The Salvation Army Children Centre.</p></article>
+      <article id="contact"><h2>Get in touch</h2><p>Available for industrial training from 1 February to 16 July 2027.</p><div class="links"><a href="mailto:kwsiewung@gmail.com">Email</a><a href="https://github.com/kwsiewung">GitHub</a><a href="https://www.linkedin.com/in/ksw0999-siewung/">LinkedIn</a></div></article>
+    </section>`;
+    const page = (theme, content) => `<div class="page ${theme}"><div class="frame">${mast}${content}${context}</div></div>`;
+    const archive = `<section class="archive" aria-labelledby="archive-title"><h2 id="archive-title">All projects</h2><ul>${projects.map((project, i) => `<li><button data-project="${i}">${projectImage(project)}<strong>${project.title}</strong><span>${project.type}</span></button></li>`).join('')}</ul></section>`;
+    const coverFeature = (i) => {
+      const project = projects[i];
+      return `${projectImage(project)}<div class="cover-caption"><div><p>${project.type}</p><h2>${project.title}</h2><p class="cover-role">${project.coverRole}</p></div><button class="action" data-project="${i}">View case study</button></div>`;
+    };
+
+    const variants = [
+      () => page('cover', `<section class="cover-intro"><h1>Kiew Sie Wung</h1><p>${introduction}</p></section>
+        <section id="work" aria-label="Selected work">
+        <div class="work-switch" role="group" aria-label="Choose featured project">${projects.slice(0, 2).map((project, i) => `<button aria-controls="cover-stage" aria-pressed="${i === 0}" data-cover="${i}">${project.title}</button>`).join('')}</div>
+        <div class="cover-stage" id="cover-stage" aria-live="polite">${coverFeature(0)}</div></section>${archive}`),
+      () => page('gallery', `<section class="gallery-intro"><h1>Selected work</h1><p>${introduction} Explore a craft storefront and a Unity game in development.</p></section>
+        <section id="work" class="gallery-works" aria-label="Project gallery">${projects.map((project, i) => `<figure class="exhibit"><button class="exhibit-media" data-project="${i}" aria-label="View ${project.title} case study">${projectImage(project)}</button><figcaption><div><h2>${project.title}</h2><p>${project.type}</p></div><button class="action" data-project="${i}" aria-label="View ${project.title} details">Details</button></figcaption></figure>`).join('')}</section>`),
+      () => page('index', `<div class="index-layout"><section class="index-profile"><h1>Kiew<br>Sie Wung</h1><p>${introduction}</p><a class="action solid" href="#experience">View experience</a></section>
+        <section class="index-list" id="work"><h2>Project index</h2>${projects.map((project, i) => `<details name="project-index" ${i === 0 ? 'open' : ''}><summary>${project.title}<span>${project.type}</span></summary><div class="entry"><div><p><strong>${project.role}</strong></p><p>${project.copy}</p><button class="action" data-project="${i}">View screenshots</button></div>${projectImage(project)}</div></details>`).join('')}</section></div>`)
+    ];
+
+    const dialog = document.querySelector('dialog');
+    let activeProject;
+    let imageIndex = 0;
+    function renderImage() {
+      const [file, caption] = activeProject.images[imageIndex];
+      const image = dialog.querySelector('img');
+      image.src = '../images/' + file;
+      image.alt = caption;
+      dialog.querySelector('.image-nav p').textContent = `${imageIndex + 1} / ${activeProject.images.length} — ${caption}`;
+    }
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-project')) {
+        activeProject = projects[Number(button.dataset.project)];
+        imageIndex = 0;
+        dialog.querySelector('h2').textContent = activeProject.title;
+        dialog.querySelector('.dialog-copy').textContent = activeProject.copy;
+        const tech = dialog.querySelector('.dialog-tech');
+        tech.textContent = activeProject.tech || '';
+        tech.hidden = !activeProject.tech;
+        renderImage();
+        dialog.showModal();
+      } else if (button.hasAttribute('data-offset')) {
+        const count = activeProject.images.length;
+        imageIndex = (imageIndex + Number(button.dataset.offset) + count) % count;
+        renderImage();
+      } else if (button.hasAttribute('data-cover')) {
+        document.getElementById('cover-stage').innerHTML = coverFeature(Number(button.dataset.cover));
+        document.querySelectorAll('[data-cover]').forEach((tab) => tab.setAttribute('aria-pressed', String(tab === button)));
+      }
+    });
+    dialog.addEventListener('keydown', (event) => {
+      const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!offset || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.querySelector(`[data-offset="${offset}"]`).click();
+    });
+    // `variants` is an array of render functions, one per variant, in picker order.
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+
+function moveHighlight() {
+  const el = items[current];
+  highlight.style.width = el.offsetWidth + 'px';
+  highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+function mount(i) {
+  stage.innerHTML = '';
+  // Clear first, render next frame, so entrance animations re-run.
+  requestAnimationFrame(() => { stage.innerHTML = variants[i](); });
+}
+
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => {
+    el.toggleAttribute('data-active', j === i);
+    if (j === i) el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+  moveHighlight();
+  const url = new URL(location);
+  url.searchParams.set('v', i + 1);
+  history.replaceState(null, '', url);
+  mount(i);
+}
+
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+// Enable the slide only after first paint, so load doesn't animate.
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+  </script>
+</body>
+</html>

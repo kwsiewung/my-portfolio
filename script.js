@@ -164,7 +164,9 @@ function renderScroll() {
         project.scene.dataset.visible = '';
         project.scene.toggleAttribute('data-incoming', i === 1);
         project.scene.inert = i === 1;
-        paint(project, i === 1 ? 0 : phase, i === 1 ? blend : 1, i === 1);
+        // The workshop takes over the exit after the final project's reading hold.
+        const projectPhase = project === projects.at(-1) ? Math.min(phase, .9) : phase;
+        paint(project, i === 1 ? 0 : projectPhase, i === 1 ? blend : 1, i === 1);
       });
       visible = nextVisible;
       showProject(index);
@@ -178,7 +180,8 @@ function renderScroll() {
 
   readingProgress.style.transform = 'scaleX(' + progress + ')';
   root.toggleAttribute('data-in-works', chapter === work);
-  if (chapter === work && document.activeElement.closest('.chapter-nav')) {
+  if (chapter === work && document.activeElement.closest('.chapter-nav') &&
+    !document.querySelector('.workshop-journey[data-playing]')) {
     workLink.focus({ preventScroll: true });
   }
   setLocation(navLinks, navSections, current);
@@ -194,7 +197,8 @@ function measure() {
   headerHeight = document.querySelector('.site-header').offsetHeight;
   const trackTop = track.getBoundingClientRect().top;
   trackStart = scrollY + trackTop - headerHeight;
-  step = (track.offsetHeight - stage.offsetHeight) / projects.length;
+  const journeyPin = parseFloat(track.style.getPropertyValue('--journey-project-pin')) || 0;
+  step = (track.offsetHeight - stage.offsetHeight - journeyPin) / projects.length;
   hold = parseFloat(getComputedStyle(track).getPropertyValue('--chapter-hold')) || 0;
   requestRender();
 }

@@ -24,6 +24,8 @@
     { range: [.787, .942], species: ['rabbit', 'bird'], ground: 256 }
   ];
   const gaits = { bird: 'fly', rabbit: 'hop', turtle: 'slow-walk' };
+  const entranceGaits = { bird: 'fly', rabbit: 'hop', dog: 'run' };
+  const entranceSpecies = ['rabbit', 'bird', 'dog', 'rabbit'];
   const pauses = { bird: 'glide', cat: 'look-around', dog: 'tail-wag', turtle: 'rest' };
   const seasons = ['spring', 'summer', 'autumn', 'winter'];
   const boundaries = [
@@ -78,7 +80,8 @@
   let scrollFrame = 0;
   let last = 0;
   let elapsed = 0;
-  let nextAnimal = 10;
+  let nextAnimal = 0;
+  let entranceAnimal = true;
   let journey = 0;
   let handoff = 1;
   let handoffStart = 0;
@@ -188,6 +191,8 @@
     foreground?.remove();
     mobileObserver?.disconnect();
     wandering.length = 0;
+    entranceAnimal = true;
+    nextAnimal = elapsed;
     mobileWinter = null;
     mobileWinterScenery = null;
     mobileRegions = [];
@@ -311,9 +316,9 @@
     portal.dataset.art = '';
   }
 
-  function placeActor(slot, index) {
+  function placeActor(slot, index, entering = false) {
     const element = document.createElement('div');
-    const species = slot.species[Math.floor(Math.random() * slot.species.length)];
+    const species = entering ? entranceSpecies[index] : slot.species[Math.floor(Math.random() * slot.species.length)];
     const mobile = compact.matches;
     const width = actorWidths[species][mobile ? 1 : 0] * Math.min(1, field.clientWidth / (mobile ? 390 : 1200));
     element.className = 'worlds-animal';
@@ -323,7 +328,7 @@
     element.style.height = width * .78 + 'px';
     animals.append(element);
     const speed = portfolioAnimalSpecies[species].speed;
-    const actor = { element, species, slot, index, width, age: 0, duration: 9 + 140 / speed + Math.random() * 4,
+    const actor = { element, species, slot, index, width, entering, age: 0, duration: 9 + 140 / speed + Math.random() * 4,
       pauseStart: .32 + Math.random() * .14, pauseEnd: .61 + Math.random() * .19,
       render: createAnimalSprite(element, species, width) };
     wandering.push(actor);
@@ -331,13 +336,14 @@
   }
 
   function paintActor(actor, dt) {
-    const { species, slot, element, index, width, age, duration, pauseStart, pauseEnd } = actor;
+    const { species, slot, element, index, width, entering, age, duration, pauseStart, pauseEnd } = actor;
     const progress = age / duration;
     const flight = species === 'bird';
     const moving = progress < pauseStart || progress > pauseEnd;
     const eased = progress < pauseStart ? progress * .5 / pauseStart :
       progress > pauseEnd ? .5 + (progress - pauseEnd) * .5 / (1 - pauseEnd) : .5;
-    const sway = .5 - .5 * Math.cos(eased * Math.PI * 2);
+    const firstRun = entering && progress < pauseStart;
+    const sway = firstRun ? 1 - Math.pow(1 - progress / pauseStart, 1.65) : .5 - .5 * Math.cos(eased * Math.PI * 2);
     const mobile = compact.matches;
     const relativeX = mobile ? (letterX(index) + 24 + 120 * sway) / mobileWidth : slot.range[0] + (slot.range[1] - slot.range[0]) * sway;
     const x = relativeX * field.clientWidth - width / 2;
@@ -348,14 +354,14 @@
       progress < pauseStart ? (pauseStart - progress) / pauseStart : (progress - pauseEnd) / (1 - pauseEnd)
     ))) / 2 : 0;
     const y = (ground - flightHeight) * field.clientHeight / (mobile ? mobileHeight : 286) - width * .78;
-    let clip = moving ? gaits[species] || 'walk' : pauses[species] || 'idle';
+    let clip = firstRun ? entranceGaits[species] : moving ? gaits[species] || 'walk' : pauses[species] || 'idle';
     if (flight) {
       if (landing || takeoff) clip = landing ? 'land' : 'take-off';
       else if (!moving) clip = 'idle';
       else if (flightHeight < 84) clip = 'glide';
     }
     actor.render(clip, dt, progress <= pauseEnd ? 1 : -1);
-    element.style.opacity = Math.min(1, age * 1.4, (duration - age) * 1.15);
+    element.style.opacity = Math.min(1, entering ? 1 : age * 1.4, (duration - age) * 1.15);
     element.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
     if (actor.index === 2 && moving) portal.style.setProperty('--autumn-wind', '70px');
     else if (actor.index === 2) portal.style.removeProperty('--autumn-wind');
@@ -381,7 +387,6 @@
       }
     }
     if (elapsed >= nextAnimal) {
-      nextAnimal = elapsed + 12 + Math.random() * 13;
       const stageBounds = field.getBoundingClientRect();
       const available = actorSlots.map((slot, i) => i).filter((i) => {
         if (wandering.some((actor) => actor.index === i)) return false;
@@ -390,16 +395,23 @@
         return ground >= headerHeight + 55 && ground <= innerHeight + 20;
       });
       if (available.length && wandering.length < (compact.matches ? 2 : 3)) {
-        const index = available[Math.floor(Math.random() * available.length)];
-        placeActor(actorSlots[index], index);
-      }
+        const index = entranceAnimal ? available[0] : available[Math.floor(Math.random() * available.length)];
+        placeActor(actorSlots[index], index, entranceAnimal);
+        entranceAnimal = false;
+        nextAnimal = elapsed + 12 + Math.random() * 13;
+      } else nextAnimal = elapsed + (entranceAnimal ? .15 : 12 + Math.random() * 13);
     }
     frame = requestAnimationFrame(tick);
   }
 
   function syncMotion() {
+    const wasRunning = running;
     running = portalVisible && journey === 0 && !document.hidden && !dossier.open &&
       !reduced.matches && !root.hasAttribute('data-ambient-paused');
+    if (running && !wasRunning && !wandering.length) {
+      entranceAnimal = true;
+      nextAnimal = elapsed;
+    }
     portal.toggleAttribute('data-running', running);
     if (running && !frame) frame = requestAnimationFrame(tick);
     if (!running && frame) {

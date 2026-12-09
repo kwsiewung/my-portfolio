@@ -10,11 +10,15 @@
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="worlds.css">
   <link rel="stylesheet" href="dossier.css">
+  <link rel="stylesheet" href="creative-lab.css">
+  <link rel="stylesheet" href="workshop-journey.css">
   <script src="script.js" defer></script>
   <script src="animal-clips.js" defer></script>
   <script src="animal-art.js" defer></script>
   <script src="identity.js" defer></script>
   <script src="worlds.js" defer></script>
+  <script src="creative-lab.js" defer></script>
+  <script src="workshop-journey.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -397,16 +401,119 @@
       </div>
     </section>
 
-    <section class="capabilities section-pad" id="skills" aria-labelledby="skills-title">
+    <div class="workshop-journey" aria-hidden="true">
+      <div class="journey-stage">
+        <div class="journey-forest">
+          <div class="journey-landscape"></div>
+          <div class="journey-trees"></div>
+          <div class="journey-light"></div>
+          <div class="journey-ground"></div>
+        </div>
+        <div class="journey-sun"></div>
+        <div class="journey-growth"></div>
+        <div class="journey-rabbit-window"><div class="journey-rabbit"></div></div>
+        <div class="journey-bird"></div>
+        <div class="journey-petals"><i></i><i></i><i></i><i></i></div>
+        <div class="journey-foliage"></div>
+        <div class="journey-wipe"></div>
+        <div class="journey-shade"></div>
+        <div class="journey-code">
+          <p class="journey-build-title">BUILD<span>.</span></p>
+          <p class="journey-build-caption">From code to creation.</p>
+          <div class="journey-commands">
+            <code>world.load("creative-lab");</code>
+            <code>build("interfaces");</code>
+            <code>build("games");</code>
+            <code>build("applications");</code>
+          </div>
+        </div>
+        <div class="journey-bench-trace"></div>
+      </div>
+    </div>
+
+    <div class="journey-lab-pin">
+    <section class="creative-lab section-pad" id="skills" aria-labelledby="skills-title">
       <span class="chapter-seam seam-pixels" aria-hidden="true"></span>
-      <div class="skills-orbit" aria-hidden="true"><span class="ambient-layer"></span></div>
-      <h2 id="skills-title">What I build</h2>
-      <div class="capability-list">
-        <article><h3>Interfaces</h3><p>HTML, CSS, JavaScript, React, Bootstrap and responsive web design.</p><a class="line-link" href="#sarawak-crafts">See Sarawak Crafts <span aria-hidden="true">↘</span></a></article>
-        <article><h3>Games & graphics</h3><p>Unity level design and storyboarding, plus C++, OpenGL and GLUT for 2D graphics.</p><a class="line-link" href="#deep-sea-cleaner">See Deep Sea Cleaner <span aria-hidden="true">↘</span></a></article>
-        <article><h3>Applications & data</h3><p>Java Swing, Python and Tkinter, PHP, SQL and MySQL. I’ve also worked with Android Studio, Figma, Git and GitHub.</p><a class="line-link" href="#shaa">See the auction system <span aria-hidden="true">↘</span></a></article>
+      <div class="lab-heading">
+        <p class="lab-eyebrow"><span aria-hidden="true"></span>05 / The Creative Lab</p>
+        <h2 id="skills-title">What I build<span>.</span></h2>
+        <p class="lab-subtitle">From ideas to interactive experiences — across the web, games and real-world applications.</p>
+      </div>
+      <div class="lab-bench">
+        <article class="lab-station" aria-labelledby="lab-web-title">
+          <div class="lab-apparatus lab-web">
+            <div class="lab-web-preview" data-theme="forest">
+              <div class="lab-browser-bar"><span aria-hidden="true"></span> Preview</div>
+              <div class="lab-preview-content"><strong>Hello, world.</strong><p>Responsive by design.</p><button type="button" data-lab-explore>Explore</button></div>
+            </div>
+            <div class="lab-laptop">
+              <div class="lab-laptop-screen">
+                <div class="lab-editor-bar"><span>index.html</span><button type="button" data-lab-run>Run</button></div>
+                <pre><code><span data-lab-code>&lt;section class="hero"&gt;
+  &lt;h1&gt;Hello, world.&lt;/h1&gt;
+  &lt;button&gt;Explore&lt;/button&gt;
+&lt;/section&gt;</span><i aria-hidden="true"></i></code></pre>
+                <label>Theme <select data-lab-theme><option value="forest">Forest</option><option value="ocean">Ocean</option><option value="sunset">Sunset</option></select></label>
+              </div>
+              <div class="lab-sprite lab-bird" aria-hidden="true"></div>
+            </div>
+            <p class="visually-hidden" data-web-status role="status"></p>
+          </div>
+          <div class="lab-station-info">
+            <h3 id="lab-web-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="1"/><path d="M8 21h8m-4-5v5"/></svg> Interfaces</h3>
+            <p>Design and build responsive, interactive web experiences.</p>
+            <ul class="lab-tools" aria-label="Interface technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Bootstrap</li><li>Responsive web design</li></ul>
+            <a class="line-link" href="#sarawak-crafts">See Sarawak Crafts <span aria-hidden="true">↘</span></a>
+          </div>
+        </article>
+        <article class="lab-station" aria-labelledby="lab-game-title">
+          <div class="lab-apparatus lab-play">
+            <div class="lab-game" tabindex="0" role="group" aria-label="Rabbit garden" aria-describedby="lab-game-keys">
+              <div class="lab-game-hills"></div><div class="lab-game-tree"></div><div class="lab-game-stones"></div>
+              <div class="lab-game-ground"></div><div class="lab-game-flower"></div>
+              <div class="lab-sprite lab-rabbit" aria-hidden="true"></div>
+            </div>
+            <p id="lab-game-keys" class="visually-hidden">Focus the garden and use arrow keys or A and D to move, and Space to jump. You can also use the buttons.</p>
+            <div class="lab-game-controls" role="group" aria-label="Rabbit controls">
+              <button type="button" data-game-control="left" aria-label="Move left">←</button>
+              <button type="button" data-game-control="jump">Jump</button>
+              <button type="button" data-game-control="right" aria-label="Move right">→</button>
+            </div>
+          </div>
+          <div class="lab-station-info">
+            <h3 id="lab-game-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10c3 0 4 2.5 5 7 .6 3-2 4-4 2l-2-2H8l-2 2c-2 2-4.6 1-4-2 1-4.5 2-7 5-7Zm0 2v4m-2-2h4m6 0h.1m3 1h.1"/></svg> Games &amp; graphics</h3>
+            <p>Create playable worlds, game prototypes and 2D graphics.</p>
+            <ul class="lab-tools" aria-label="Game and graphics skills"><li>Unity</li><li>C++</li><li>OpenGL</li><li>GLUT</li><li>Game design</li><li>Level design</li><li>Storyboarding</li></ul>
+            <a class="line-link" href="#deep-sea-cleaner">See Deep Sea Cleaner <span aria-hidden="true">↘</span></a>
+          </div>
+        </article>
+        <article class="lab-station" aria-labelledby="lab-data-title">
+          <div class="lab-apparatus lab-data">
+            <div class="lab-monitor">
+              <div class="lab-monitor-heading"><span>Sample records</span><output data-lab-count>3</output></div>
+              <div class="lab-table-wrap" tabindex="0" role="group" aria-label="Sample record list"><table class="lab-records"><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Actions</th></tr></thead><tbody></tbody></table></div>
+              <form class="lab-data-form">
+                <label class="visually-hidden" for="lab-record-name">Record name</label>
+                <input id="lab-record-name" name="record" placeholder="Record name" required maxlength="36">
+                <button type="submit">Insert</button>
+                <button type="reset">Reset</button>
+              </form>
+              <p class="visually-hidden" data-data-status role="status"></p>
+            </div>
+            <div class="lab-database" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="lab-sprite lab-cat" aria-hidden="true"></div>
+          </div>
+          <div class="lab-station-info">
+            <h3 id="lab-data-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Applications &amp; data</h3>
+            <p>Develop practical applications and work with data systems.</p>
+            <ul class="lab-tools" aria-label="Application and data technologies"><li>Java Swing</li><li>Python</li><li>Tkinter</li><li>PHP</li><li>SQL</li><li>MySQL</li><li>Android Studio</li><li>Figma</li><li>Git</li><li>GitHub</li></ul>
+            <a class="line-link" href="#shaa">See the auction system <span aria-hidden="true">↘</span></a>
+          </div>
+        </article>
       </div>
     </section>
+
+    </div>
 
     <section class="leadership section-pad" id="leadership" aria-labelledby="leadership-title">
       <span class="chapter-seam seam-orbit" aria-hidden="true"></span>

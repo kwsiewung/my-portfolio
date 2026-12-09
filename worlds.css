@@ -39,6 +39,7 @@
 }
 .worlds[data-travel] .worlds-stage { will-change: transform; }
 .worlds[data-complete] .worlds-view { visibility: hidden; }
+.works-first { display: contents; }
 .worlds:not([data-travel], [data-complete]) .worlds-view { pointer-events: auto; }
 .worlds-heading {
   position: relative;
@@ -118,7 +119,8 @@
 html[data-ambient-paused] .worlds[data-entered] .worlds-backdrop,
 html[data-ambient-paused] .worlds[data-entered] :is(.worlds-season-reveal, .worlds-details, .worlds-weather, .worlds-heading > *) { animation: none; }
 @media (max-width: 760px) {
-  .worlds { --handoff: clamp(160px, 26svh, 235px); --winter-overlap: clamp(275px, 65svh, 610px); }
+  .work { --mobile-handoff: clamp(160px, 26svh, 235px); }
+  .worlds { --handoff: var(--mobile-handoff); --winter-overlap: clamp(275px, 65svh, 610px); }
   .worlds-view { min-height: auto; padding: clamp(38px, 8vw, 64px) 0 0; }
   .worlds-heading { margin: 0 auto 12px; padding-inline: clamp(20px, 6vw, 44px); }
   .worlds-stage { width: 100%; }
@@ -137,7 +139,30 @@ html[data-ambient-paused] .worlds[data-entered] :is(.worlds-season-reveal, .worl
     transform-origin: 65% 86%;
   }
   .worlds[data-entered][data-travel] .worlds-mobile-region[data-season="winter"] .worlds-season-reveal { animation: none; }
-  .worlds[data-zoom] + .works-track .scene-crafts { min-height: calc(100svh - var(--header)); }
+  .worlds[data-zoom] + .works-track .works-first {
+    display: block;
+    background: var(--crafts-bg);
+  }
+  .worlds[data-zoom] + .works-track .works-first::after {
+    content: "";
+    display: block;
+    height: var(--mobile-handoff);
+  }
+  .worlds[data-zoom] + .works-track .scene-crafts {
+    position: sticky;
+    top: var(--header);
+  }
+  .scene-crafts .scene-art { height: auto; margin-inline: 0; padding-top: 20px; }
+  .scene-crafts .scene-main {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    clip-path: none;
+  }
+  .scene-crafts .scene-art :is(.scene-atmosphere, .scene-inset, .scene-extra) { display: none; }
+  .scene-crafts .scene-copy { margin-top: 20px; }
 }
 @media (max-width: 560px) {
   .worlds-particle:nth-of-type(even) { display: none; }

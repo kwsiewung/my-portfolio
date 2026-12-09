@@ -45,6 +45,20 @@ Paw Heroes, Sarawak Crafts and Deep Sea Cleaner alternate on two image layers. T
 
 The heading reveal begins at 240ms, the second name line follows at 380ms, the gold flourishes draw at 650ms, and the final supporting links finish at about 1.6 seconds. The existing visibility-scoped clock advances the role text and the 8.5-second slideshow. Role changes highlight their corresponding discipline and reserve space for the longest title. Fine pointers offset the image and foliage independently. The global motion setting pauses the opening and reduced motion presents a steady role and image.
 
+## From Worlds to Workshop
+
+The final project holds its readable composition until the existing exhibition releases it into a scroll-driven passage. The transition runs across 300svh on desktop, 200svh on tablet and 150svh on mobile. A clipped rabbit sprite crosses the screenshot edge and grows into the foreground. A bird takes a separate flight path. Both shrink as they recede through separately moving landscape, tree and grass layers.
+
+`BUILD.` introduces four decorative commands that type in sync with scroll progress. The bird circles above the landscape during typing, then descends to the laptop. Each build command triggers construction lines and an entrance for its real station. On stacked layouts, lower stations are revealed in sequence in the same document flow. On desktop, the rabbit takes a shallow diagonal approach to the live garden anchor before returning control.
+
+`JOURNEY` in `workshop-journey.js` sets scroll distance, foreground sprite scale, foliage wipe thresholds, parallax, typing windows, construction timing and the handoff window. The endpoint uses the live garden and laptop anchor positions. When the garden is farther down a stacked layout, the rabbit exits towards it and the playable animal awaits in the garden. The transition owns one rabbit and bird until the handoff. Focusing a workshop control returns ownership immediately. Pausing motion and reduced motion collapse the decorative passage.
+
+## The Creative Lab
+
+Chapter 05 uses a single illustrated wood workbench on wide screens and stacks its three demonstrations with their matching skill panels on narrow screens. The screens and controls remain HTML. The workshop uses the shared bird, rabbit and cat sprite renderer, existing plants and terrain, and a Skills-specific WebP wood texture.
+
+Run assembles a predefined interface with three colour themes. The rabbit uses a bounded movement and jump loop with keyboard input scoped to its arena and corresponding touch buttons. The sample terminal stores its records only in memory. Visibility and the global motion setting suspend ambient motion, with manual actions available under reduced motion.
+
 ## Leadership filmstrip
 
 Seven supplied photographs are resized into WebP derivatives in `images/leadership-film/`. Preserve the original files. The film is decorative and excluded from the accessibility tree. Three alternating rows rotate by nine degrees on desktop. Tablet and mobile use two rows, and phones use a shallower image area with a stronger fade to sage.
@@ -63,7 +77,7 @@ The landscape fades up first, followed by the masked heading, an 820ms letter en
 
 On mobile, Sarawak Crafts stays below the header for the duration of the crossfade and then rejoins the page flow. The storefront preview keeps its original aspect ratio, with the secondary screenshots accessible in the project gallery.
 
-One visibility-scoped clock schedules brief summer rain and occasional illustrated animals. The first opportunity is after ten seconds of visible motion, with later opportunities every 12–25 seconds. Each season has room for one animal, with a total cap of three on desktop and two on compact screens. Selected Work has its own atlas widths and uses the shared ground-anchor renderer. Birds can land, rest and take off. CSS runs independent petal, cloud, soft light, water ripple, foliage, snow and mist loops. Hover near the illustrated details or tap them on a touch screen to trigger a brief local reaction. Leaving the viewport, pausing motion, hiding the tab or opening the details dialog suspends the portal clock.
+One visibility-scoped clock schedules brief summer rain and occasional illustrated animals. The entrance animal starts moving as soon as its seasonal ground is visible, with later opportunities every 12–25 seconds. Each season has room for one animal, with a total cap of three on desktop and two on compact screens. Selected Work has its own atlas widths and uses the shared ground-anchor renderer. Birds can land, rest and take off. CSS runs independent petal, cloud, soft light, water ripple, foliage, snow and mist loops. Hover near the illustrated details or tap them on a touch screen to trigger a brief local reaction. Leaving the viewport, pausing motion, hiding the tab or opening the details dialog suspends the portal clock.
 
 ### Chapter transitions
 
@@ -73,7 +87,7 @@ One visibility-scoped clock schedules brief summer rain and occasional illustrat
 | Identity | An enlarged ghost photo sits behind diagonal cuts of the original scenery and the supplied transparent portrait. Code to Life assembles concept previews and releases hand-painted sprite animals into a reserved area beside or below the terminal. | A diagonal sweep reveals the registered scenery and portrait together, then the headline enters line by line. |
 | Experience | Dates, headings and details enter in reading order. A halo marks the current stop. | A diagonal edge connects the light portrait scene to the dark timeline. |
 | Works | Four organic seasons cross the strokes of WORK, with secondary weather and occasional animals. The seven existing scroll timelines retain their 280px hold and dossiers. | The O opens into Sarawak Crafts on natural scroll and closes on reverse travel. |
-| Skills | Existing categories enter in staggered order alongside a rotating technical orbit. | The pixel seam dissolves into the orbit composition. |
+| Skills | The Creative Lab stages a code preview, a rabbit garden and a sample records terminal on one illustrated bench. | The parchment scene leads into the Leadership filmstrip. |
 | Leadership | Existing photo velocity and story reveals. | A curved trace echoes the preceding orbit. |
 | Education | Institution entries and verified grades appear as editorial text. Fine ledger rules drift independently. | A sage geometric wipe carries across the boundary. Leadership photography stays within its own chapter. |
 | Contact | A masked heading and staggered contact details over a slow gold orbit. | A gold rule expands across the chapter boundary. |

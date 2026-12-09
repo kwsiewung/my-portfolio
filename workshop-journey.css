@@ -1,0 +1,223 @@
+.workshop-journey {
+  --journey-sunlight: #ffe2a63b;
+  --journey-gold: #e8ba69;
+  --journey-type: #f5e8ca;
+  --journey-viewport: calc(100svh - var(--header));
+  --journey-travel: 270svh;
+  --journey-overlap: var(--journey-viewport);
+  display: none;
+  pointer-events: none;
+}
+.workshop-journey[data-enabled] {
+  position: relative;
+  z-index: 3;
+  display: block;
+  height: calc(var(--journey-viewport) + var(--journey-travel));
+  margin-block: calc(-1 * (var(--journey-overlap) + var(--journey-project-pin, 0px))) calc(-1 * (var(--journey-viewport) + var(--journey-lab-pin, 0px)));
+}
+.journey-stage {
+  position: sticky;
+  top: var(--header);
+  height: var(--journey-viewport);
+  overflow: clip;
+  isolation: isolate;
+  visibility: hidden;
+}
+.workshop-journey[data-playing] .journey-stage { visibility: visible; }
+html[data-in-works]:has(.workshop-journey[data-playing]) .chapter-nav { visibility: visible; }
+.journey-stage::before {
+  content: "";
+  position: absolute;
+  inset: var(--journey-project-depth, 100%) 0 0;
+  background: var(--portfolio-bg);
+}
+.journey-stage > div, .journey-forest > div { position: absolute; }
+.journey-forest { inset: 0; }
+.journey-forest {
+  isolation: isolate;
+  background: #273c2c;
+}
+.journey-landscape {
+  inset: -6% -8%;
+  background: url("assets/living-world/backgrounds/summer/landscape.webp") center 61% / cover no-repeat;
+  background-color: #273c2c;
+  filter: saturate(1.05) brightness(.83);
+  mask-image: linear-gradient(to bottom, #000c, #000 29% 78%, transparent);
+  opacity: .96;
+}
+.journey-trees {
+  inset: 8% -20% 8%;
+  background:
+    url("assets/living-world/seasons/summer/vegetation/shade-tree.webp") left 15% bottom 13% / min(31vw, 465px) auto no-repeat,
+    url("assets/creative-lab/distant-hills.webp") center bottom 25% / 88% auto no-repeat;
+  opacity: .9;
+}
+.journey-ground {
+  inset: auto -24% -6%;
+  height: 43%;
+  background: url("assets/creative-lab/grassy-bank.webp") center bottom / 83% 91% no-repeat;
+  mask-image: linear-gradient(transparent, #000 20% 84%, transparent);
+}
+.journey-light {
+  inset: -20% -6% 12% 15%;
+  background: radial-gradient(ellipse at 68% 34%, #ffe2a673, transparent 69%);
+  animation: journey-light 15s ease-in-out infinite alternate paused;
+}
+.journey-sun {
+  inset: 0;
+  background: radial-gradient(ellipse at 93% 8%, var(--journey-sunlight), transparent 58%);
+}
+.journey-growth {
+  z-index: 2;
+  inset: auto -4% -9%;
+  height: 40%;
+  background:
+    url("assets/living-world/seasons/spring/vegetation/fresh-grass.webp") 86% bottom / min(33vw, 510px) auto no-repeat,
+    url("assets/creative-lab/grassy-bank.webp") center bottom / 100% 83% no-repeat;
+}
+.journey-wipe {
+  z-index: 5;
+  inset: 0 -6% auto;
+  height: clamp(122px, 30vh, 310px);
+  margin-top: clamp(-175px, -18vh, -80px);
+  background:
+    url("assets/living-world/seasons/summer/vegetation/leafy-branch.png") left 2% top / min(46vw, 700px) 91% no-repeat,
+    url("assets/living-world/seasons/spring/vegetation/fresh-grass.webp") center 65% / 56% 72% no-repeat,
+    url("assets/living-world/seasons/spring/vegetation/young-leaf-vine.png") right 3% bottom / min(42vw, 620px) 89% no-repeat;
+}
+.journey-rabbit-window {
+  z-index: 3;
+  inset: 0 0 auto;
+  overflow: clip;
+}
+.journey-rabbit, .journey-bird {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.journey-bird { z-index: 4; }
+.journey-foliage {
+  z-index: 5;
+  inset: -10% -22%;
+  background:
+    url("assets/living-world/seasons/summer/vegetation/leafy-branch.png") left -8% bottom -14% / min(38vw, 560px) auto no-repeat,
+    url("assets/living-world/seasons/spring/vegetation/flowering-branch.png") right -4% top -13% / min(35vw, 500px) auto no-repeat;
+  opacity: .73;
+}
+.journey-code {
+  z-index: 7;
+  left: clamp(17px, 9vw, 168px);
+  right: clamp(17px, 9vw, 168px);
+  top: clamp(28px, 15%, 150px);
+  color: var(--journey-type);
+  text-shadow: 0 2px 20px #0e1d14ad;
+}
+.journey-shade {
+  z-index: 6;
+  inset: 0;
+  background: linear-gradient(90deg, #101f16f0 0, #14281bd6 38%, #182c1a3b 83%), linear-gradient(0deg, #13271a4f, transparent 45%);
+}
+.journey-build-title {
+  margin: 0;
+  font: 500 clamp(6.3rem, 14vw, 13.4rem)/.85 var(--display);
+  letter-spacing: -.084em;
+}
+.journey-build-title span { color: var(--journey-gold); }
+.journey-build-caption {
+  margin: 12px 0 clamp(16px, 3.5vh, 36px);
+  color: var(--journey-gold);
+  font: italic 500 clamp(1.12rem, 2.5vw, 2.35rem)/1.14 var(--display);
+}
+.journey-commands { display: grid; gap: 5px; width: fit-content; max-width: 100%; }
+.journey-commands code {
+  display: block;
+  min-height: 1.25em;
+  width: 100%;
+  font: 550 clamp(1.38rem, 2.6vw, 2.55rem)/1.25 Consolas, "Lucida Console", monospace;
+  white-space: nowrap;
+}
+.journey-commands code[data-built] { color: var(--journey-gold); }
+.journey-commands code[data-typing] { color: #d8e6bd; }
+.journey-commands code[data-typing]::after { content: "▏"; color: var(--journey-gold); }
+.journey-petals { z-index: 5; top: 0; left: 0; pointer-events: none; }
+.journey-petals i {
+  position: absolute;
+  width: 18px;
+  aspect-ratio: 1;
+  background: url("assets/living-world/seasons/autumn/leaves/ginkgo-gold-turned.webp") center / contain no-repeat;
+  transform: translate(calc(var(--petal-travel) * var(--petal-x, 75px)), calc(var(--petal-travel) * var(--petal-y, -38px))) rotate(calc(var(--petal-travel) * 84deg));
+}
+.journey-petals i:nth-child(2) { --petal-x: -71px; --petal-y: -51px; }
+.journey-petals i:nth-child(3) { --petal-x: -33px; --petal-y: -69px; }
+.journey-petals i:nth-child(4) { --petal-x: 101px; --petal-y: -11px; }
+.creative-lab[data-lab-arriving] .lab-station::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: 6% 7% 40%;
+  border: 1px solid #af843f;
+  border-radius: 8px 12px 4px 4px;
+  box-shadow: inset 0 0 0 7px #c9a66024;
+  opacity: var(--construction-trace, 0);
+}
+.creative-lab[data-lab-arriving] :is(.lab-game-ground, .lab-game-tree) {
+  transform-origin: center bottom;
+}
+.journey-bench-trace {
+  z-index: 1;
+  top: 76%;
+  left: 10%;
+  right: 14%;
+  height: 15px;
+  border-block: 1px solid #aa792b96;
+  background: linear-gradient(90deg, transparent calc(33% - .5px), #aa792b87 33%, transparent calc(33% + .5px) calc(66% - .5px), #aa792b87 66%, transparent calc(66% + .5px));
+  transform-origin: left;
+  opacity: 0;
+}
+.workshop-journey[data-playing] .journey-light { animation-play-state: running; }
+body:has(.dossier[open]) .workshop-journey .journey-light { animation-play-state: paused; }
+@keyframes journey-light { to { opacity: .62; transform: translate(3%, 5%); } }
+.creative-lab[data-lab-arriving] :is(.lab-bird, .lab-rabbit) { visibility: hidden; }
+.creative-lab:is([data-lab-arriving], [data-lab-arrived]) :is(.lab-heading h2, .lab-eyebrow, .lab-subtitle, .lab-bench, .lab-apparatus, .lab-station-info) {
+  animation: none;
+}
+@media (max-width: 720px) {
+  .journey-code { top: 18%; right: 13px; }
+  .journey-wipe { background-size: 62% 81%, 70% 59%, 57% 69%; }
+  .journey-build-title { font-size: clamp(4.6rem, 19.5vw, 7.3rem); }
+  .journey-commands code { font-size: clamp(.81rem, 4.25vw, 1.62rem); }
+  .journey-shade { background: linear-gradient(90deg, #101f16ef, #15271c95); }
+  .journey-petals i:nth-child(n + 3) { display: none; }
+  .journey-landscape { background-position: 59% 55%; }
+  .journey-trees { background-size: min(54vw, 310px) auto, 107% auto; }
+  .journey-ground { inset-inline: -24%; }
+  .journey-foliage { inset-inline: -12%; background-size: 62vw auto, 51vw auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-light { animation: none; }
+}
+/* Let the browser pin the two real scenes on the same scroll timeline. */
+@media (max-width: 899px), (max-height: 659px) {
+  #projects:has(+ .workshop-journey[data-enabled]) .works-projects::after {
+    content: "";
+    display: block;
+    height: var(--journey-project-pin, 0px);
+  }
+  #projects:has(+ .workshop-journey[data-enabled]) .scene-portfolio {
+    position: sticky;
+    top: var(--journey-project-top, auto);
+  }
+}
+.workshop-journey[data-enabled] + .journey-lab-pin::after {
+  content: "";
+  display: block;
+  height: var(--journey-lab-pin, 0px);
+}
+.workshop-journey[data-enabled] + .journey-lab-pin > .creative-lab {
+  position: sticky;
+  top: var(--header);
+  scroll-margin-top: calc(-1 * var(--journey-lab-pin, 0px));
+}

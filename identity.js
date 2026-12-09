@@ -15,6 +15,12 @@
   const opening = document.getElementById('home');
   const identity = document.getElementById('about');
   const roleText = document.getElementById('opening-role-text');
+  const openingIcons = [...opening.querySelectorAll('[data-discipline]')];
+  const imagePlane = opening.querySelector('.opening-image-plane');
+  const openingImages = [...imagePlane.querySelectorAll('img')];
+  const openingFoliage = opening.querySelector('.opening-foliage');
+  const openingProject = opening.querySelector('figcaption a');
+  const openingProjectMeta = opening.querySelector('figcaption span');
   const editor = identity.querySelector('.identity-editor');
   const execute = editor.querySelector('.editor-enter');
   const foreground = identity.querySelector('.identity-activity');
@@ -26,7 +32,15 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (typeof IntersectionObserver !== 'function') return;
 
-  const roles = ['Frontend Developer', 'Web Developer', 'UI/UX Designer', 'Multimedia Computing Student', 'Game Developer'];
+  const roles = [
+    ['Frontend Developer', 'code'], ['UI/UX Designer', 'design'], ['Game Developer', 'game'],
+    ['Multimedia Computing Student', 'media'], ['Creative Developer', 'interactive'], ['Web Developer', 'code']
+  ];
+  const openingSlides = [
+    { id: 'paw', src: 'images/unity1.jpg', alt: 'Paw Heroes alley puzzle concept board', title: 'Paw Heroes', meta: 'Level concept / In development', href: '#paw-heroes', focus: '31% 25%' },
+    { id: 'crafts', src: 'images/sarawakcrafts1.png', alt: 'Sarawak Crafts storefront homepage', title: 'Sarawak Crafts', meta: 'E-commerce web application', href: '#sarawak-crafts', focus: '55% 34%' },
+    { id: 'sea', src: 'images/deepseacleaner2.jpg', alt: 'Deep Sea Cleaner gameplay', title: 'Deep Sea Cleaner', meta: 'Game development', href: '#deep-sea-cleaner', focus: '48% 35%' }
+  ];
   const sequence = ['storefront', 'prototype', 'mouse', 'cat', 'turtle', 'rabbit', 'dog', 'elephant', 'bird'];
   const ordinary = ['mouse', 'cat', 'rabbit', 'dog', 'turtle', 'bird'];
   const species = portfolioAnimalSpecies;
@@ -36,9 +50,13 @@
   let lastFrame = 0;
   let frame = 0;
   let roleIndex = 0;
-  let letters = roles[0].length;
+  let letters = roles[0][0].length;
   let deleting = true;
-  let roleWait = 1.65;
+  let roleWait = 2.15;
+  let openingSlide = 0;
+  let openingImage = 0;
+  let openingSlideWait = 0;
+  let openingPointer;
   let sequenceIndex = 0;
   let pendingCommand;
   let worldTime = 0;
@@ -70,11 +88,23 @@
       lastFrame = 0;
     }
     identity.toggleAttribute('data-world-running', running && identityVisible);
+    opening.toggleAttribute('data-opening-running', running && homeVisible);
     if (motionPaused() || !identityVisible) {
       portrait.style.removeProperty('--portrait-x');
       portrait.style.removeProperty('--portrait-y');
     }
-    if (reducedMotion.matches) roleText.textContent = roles[0];
+    if (!running || !homeVisible) {
+      imagePlane.style.removeProperty('transform');
+      openingFoliage.style.removeProperty('transform');
+      openingPointer = undefined;
+      roleText.textContent = roles[reducedMotion.matches ? 0 : roleIndex][0];
+      highlightDiscipline(reducedMotion.matches ? 0 : roleIndex);
+    }
+  }
+
+  function highlightDiscipline(index) {
+    const discipline = roles[index][1];
+    for (const icon of openingIcons) icon.toggleAttribute('data-active', icon.dataset.discipline === discipline);
   }
 
   function updateRole(dt) {
@@ -83,14 +113,51 @@
     if (deleting && letters === 0) {
       roleIndex = (roleIndex + 1) % roles.length;
       deleting = false;
+      highlightDiscipline(roleIndex);
     }
     letters += deleting ? -1 : 1;
-    roleText.textContent = roles[roleIndex].slice(0, letters);
-    if (!deleting && letters === roles[roleIndex].length) {
+    const title = roles[roleIndex][0];
+    roleText.textContent = title.slice(0, letters);
+    if (!deleting && letters === title.length) {
       deleting = true;
-      roleWait = 1.35;
+      roleWait = 2.1;
     } else {
-      roleWait = deleting ? (letters === 0 ? .24 : .041) : .071;
+      roleWait = deleting ? (letters === 0 ? .32 : .041) : .071;
+    }
+  }
+
+  function updateOpening(dt) {
+    updateRole(dt);
+    openingSlideWait += dt;
+    if (openingSlideWait >= 8.5) {
+      openingSlideWait = 0;
+      const index = (openingSlide + 1) % openingSlides.length;
+      const slide = openingSlides[index];
+      const image = openingImages[1 - openingImage];
+      image.src = slide.src;
+      image.decode().then(() => {
+        if (motionPaused() || !homeVisible) return;
+        openingImages[openingImage].removeAttribute('data-current');
+        openingImages[openingImage].setAttribute('aria-hidden', 'true');
+        image.alt = slide.alt;
+        image.dataset.project = slide.id;
+        image.style.setProperty('--opening-focus', slide.focus);
+        image.removeAttribute('aria-hidden');
+        image.setAttribute('data-current', '');
+        openingImage = 1 - openingImage;
+        openingSlide = index;
+        openingProject.href = slide.href;
+        openingProject.textContent = slide.title;
+        openingProjectMeta.textContent = slide.meta;
+      }).catch(() => { openingSlide = index; });
+    }
+    if (openingPointer) {
+      const bounds = opening.getBoundingClientRect();
+      const x = (openingPointer.clientX - bounds.left) / bounds.width - .5;
+      const y = (openingPointer.clientY - bounds.top) / bounds.height - .5;
+      imagePlane.style.transform = 'translate(' + x * -12 + 'px,' + y * -10 + 'px)';
+      openingFoliage.style.transform = 'translate(' + x * 24 + 'px,' + y * 18 + 'px)';
+      openingPointer = undefined;
     }
   }
 
@@ -248,7 +315,7 @@
 
   function nearby(actor, type, distance) {
     return animals.find((other) => other !== actor && other.type === type &&
-      other.state !== 'spawning' && Math.abs(other.x - actor.x) < distance);
+      other.state !== 'spawning' && other.state !== 'softLanding' && Math.abs(other.x - actor.x) < distance);
   }
 
   function broadcastImpact(source) {
@@ -304,10 +371,7 @@
         enter(actor, 'fleeing', 3);
         actor.alertUntil = actor.life + .54;
         actor.element.setAttribute('data-alert', '');
-        if (!cat.impact) {
-          cat.facing = -away;
-          enter(cat, 'chasing', 1.35);
-        }
+        if (cat.state === 'walking' && !cat.impact) enter(cat, 'observing', .9);
         return;
       }
     }
@@ -320,9 +384,9 @@
       return;
     }
     if (type === 'dog' && state === 'running' && life >= until) return enter(actor, 'idle', .75);
-    if (['sniffing', 'fleeing', 'chasing', 'idle', 'observing', 'resting', 'running'].includes(state) && life >= until) {
+    if (['sniffing', 'fleeing', 'idle', 'observing', 'resting', 'running'].includes(state) && life >= until) {
       actor.cooldown = 1;
-      if (actor.x > 24 && actor.x < worldWidth - 24 && state !== 'fleeing') actor.facing = 1;
+      if (type !== 'cat' && actor.x > 24 && actor.x < worldWidth - 24 && state !== 'fleeing') actor.facing = 1;
       return enter(actor, 'walking');
     }
     if (state !== 'walking' || actor.cooldown) return;
@@ -357,7 +421,7 @@
       if (state === 'birdLanding') velocity *= .48;
     }
     if (state === 'fleeing') velocity = type === 'mouse' ? (compact.matches ? 158 : 220) * ANIMAL_CONFIG.movementSpeedMultiplier : actor.speed * 1.75;
-    if (state === 'chasing' || state === 'running') velocity *= 1.79;
+    if (state === 'running') velocity *= 1.79;
     if (['sniffing', 'observing', 'resting', 'idle', 'landing', 'birdRest'].includes(state)) velocity = 0;
     velocity *= actor.facing;
     return { velocity, elevation };
@@ -414,7 +478,6 @@
     switch (actor.state) {
       case 'walking': return { turtle: 'slow-walk', elephant: 'heavy-walk', rabbit: 'hop' }[actor.type] || 'walk';
       case 'fleeing':
-      case 'chasing':
       case 'running': return 'run';
       case 'observing': return 'look-around';
       case 'idle': return actor.type === 'dog' ? 'tail-wag' : 'idle';
@@ -432,7 +495,7 @@
   function tick(now) {
     const dt = lastFrame ? Math.min(.05, (now - lastFrame) / 1000) : 0;
     lastFrame = now;
-    if (homeVisible) updateRole(dt);
+    if (homeVisible) updateOpening(dt);
     if (identityVisible) {
       worldTime += dt;
       updateCommand(dt);
@@ -461,6 +524,15 @@
     if (animals.some((actor) => actor.state === 'spawning')) return;
     if (!pendingCommand && animals.length >= animalLimit()) return;
     updateCommand(0, true);
+  });
+
+  opening.addEventListener('pointermove', (event) => {
+    if (pointer.matches && event.pointerType === 'mouse' && !motionPaused()) openingPointer = event;
+  }, { passive: true });
+  opening.addEventListener('pointerleave', () => {
+    openingPointer = undefined;
+    imagePlane.style.removeProperty('transform');
+    openingFoliage.style.removeProperty('transform');
   });
 
   identity.addEventListener('pointermove', (event) => {

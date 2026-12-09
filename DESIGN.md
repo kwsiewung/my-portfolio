@@ -19,17 +19,31 @@ Use real screenshots and the supplied portrait. In Works, a masked background du
 
 ## Motion and interaction
 
-- The opening image scales and shifts gently as it leaves. The portrait settles from a mild zoom as it enters. CSS view timelines link these effects directly to scroll on supporting browsers.
+- The opening uses a two-line editorial name, with Kiew above Sie Wung, an ivory italic serif, and gold flourishes. The portrait settles from a mild zoom as it enters.
 - The desktop exhibition pins below the header. Native vertical scroll maps to seven consecutive project timelines. Each uses 510–680px for the animation and an additional 280px to hold the finished composition and its details action. On reversal, the same values run backwards. Only the active and incoming projects are rendered into view.
 - Each timeline starts with an image entrance, then introduces its background duplicate, foreground fragments, title, category, introduction, role, highlights, available technology and the details action. The action becomes available at 75% and stays available until 95%. Incoming art blends in from 91%.
 - The top progress line follows document progress. The Works meter shows the project number and total progress and offers a direct project selector. The floating chapter menu retires while Works is active to keep the composition clear. The main header remains available.
-- Use the strong ease-out curve `cubic-bezier(0.23, 1, 0.32, 1)` for brief state changes. Link indicators use 170ms, timeline marks use 180ms and the dossier entrance uses 245ms. Scroll-linked transforms follow the visitor’s actual position.
+- Use the strong ease-out curve `cubic-bezier(0.23, 1, 0.32, 1)` for brief state changes. Link indicators use 170ms and timeline marks use 180ms. Scroll-linked transforms follow the visitor’s actual position.
 - Project fragments jump to the finished composition. View details opens a native dialog, locks document scrolling and restores its original offset and focus on close. The dossier uses thumbnails, arrow keys, previous and next controls, and a zoomable image. Escape dismisses it.
 - The contact scene keeps the email address visible. Copy feedback uses a reserved live region.
 
 ## Responsive behaviour
 
 Pinning is enabled from 900px wide and 660px high when motion is allowed. Smaller viewports and reduced-motion users get naturally stacked project scenes, with each case study link immediately available. On narrow motion-enabled devices, supporting visual layers settle into place as they enter the viewport. Reduced motion disables animated transitions and scroll-linked effects. With JavaScript disabled, case descriptions and their original screenshot links remain in the document.
+
+## Editorial project case studies
+
+One native dialog serves all seven projects. The header stays in view, with a reading line driven by the dialog scroll position. Existing case-study paragraphs supply the overview, contribution, features and development chapters where available. Technologies and role come from the project data. The footer switches to adjacent projects within the same dialog.
+
+The desktop hero pairs editorial project information with an angled exhibition plate. Heritage craft, living storybook, cultural archive, underwater discovery, marine education, a workshop and a creative studio each have their own palette. The gallery keeps the actual image proportions, uses one secondary preview on larger screens and supports arrows, thumbnails, zoom and touch swipes. Mobile stacks the title, main screenshot and role information, with a horizontal chapter rail.
+
+The dialog unfolds in 520ms, gallery transitions run for 490ms, and close motion takes 190ms. The modal control mirrors the global motion preference. Reduced motion removes the decorative and transition animations. Closing restores the original page position and trigger focus.
+
+## Cinematic opening
+
+Paw Heroes, Sarawak Crafts and Deep Sea Cleaner alternate on two image layers. The picture sits behind a navy-green scrim and warm lighting. On mobile, the art leads and fades into a vertically stacked heading, role, icons and work link. The corner branches and drifting ginkgo leaves reuse the living-world illustrations, while the flourishes and five discipline icons are inline SVG.
+
+The heading reveal begins at 240ms, the second name line follows at 380ms, the gold flourishes draw at 650ms, and the final supporting links finish at about 1.6 seconds. The existing visibility-scoped clock advances the role text and the 8.5-second slideshow. Role changes highlight their corresponding discipline and reserve space for the longest title. Fine pointers offset the image and foliage independently. The global motion setting pauses the opening and reduced motion presents a steady role and image.
 
 ## Leadership filmstrip
 
@@ -55,7 +69,7 @@ One visibility-scoped clock schedules brief summer rain and occasional illustrat
 
 | Chapter | Entrance and ambient layer | Transition into the chapter |
 | --- | --- | --- |
-| Opening | The name settles above a warm-gold typewriter with five rotating titles. Its text box reserves two lines. | The opening starts directly with the existing Paw Heroes concept art. |
+| Opening | Two staggered name lines, drawing flourishes, six gold role titles and a gently lit project slideshow. | Next chapter leads to Identity and Explore my work leads to Selected Work. |
 | Identity | An enlarged ghost photo sits behind diagonal cuts of the original scenery and the supplied transparent portrait. Code to Life assembles concept previews and releases hand-painted sprite animals into a reserved area beside or below the terminal. | A diagonal sweep reveals the registered scenery and portrait together, then the headline enters line by line. |
 | Experience | Dates, headings and details enter in reading order. A halo marks the current stop. | A diagonal edge connects the light portrait scene to the dark timeline. |
 | Works | Four organic seasons cross the strokes of WORK, with secondary weather and occasional animals. The seven existing scroll timelines retain their 280px hold and dossiers. | The O opens into Sarawak Crafts on natural scroll and closes on reverse travel. |
@@ -68,6 +82,6 @@ An intersection observer marks first entrance and current visibility. CSS view t
 
 Identity preserves both photograph files. The scenery and cutout share a 1280×853 coordinate frame. The supplied cutout has a tighter crop, so a uniform scale and translation align the face. The scenery polygon excludes the original subject so residual differences elsewhere do not cause duplicate silhouette edges.
 
-The Code to Life commands are allowlisted visual examples with a keyboard-accessible Enter button. One delta-time loop handles typing, actors and accents. The `ANIMAL_CONFIG` object at the top of `identity.js` sets the 4 to 8 second automatic interval, population limits, spawn durations, mobile drop height, ground padding and speed multiplier. Typing fits into the countdown. The terminal and the activity area share a row on desktop. On narrow screens the activity area sits directly below the terminal, with a gravity-style drop onto the shared ground line. When a mouse detects a cat, it moves away and switches immediately to its running sheet while showing a red illustrated exclamation mark. An elephant landing triggers a local bounce in nearby ground actors. The reaction is conveyed by sprite movement. Birds and elephants are impact-immune.
+The Code to Life commands are allowlisted visual examples with a keyboard-accessible Enter button. One delta-time loop handles typing, actors and accents. The `ANIMAL_CONFIG` object at the top of `identity.js` sets the 4 to 8 second automatic interval, population limits, spawn durations, mobile drop height, ground padding and speed multiplier. Typing fits into the countdown. The terminal and the activity area share a row on desktop. On narrow screens the activity area sits directly below the terminal, with a gravity-style drop onto the shared ground line. When a mouse detects a cat, it runs away and shows a red illustrated exclamation mark. A walking cat slows briefly into its look-around animation, then resumes in the same direction. An elephant landing triggers a local bounce in nearby ground actors. The reaction is conveyed by sprite movement. Birds and elephants are impact-immune.
 
 The shared native sprite renderer uses the relevant frame width, height, grid, anchor and tempo from the asset library. The runtime metadata in `animal-clips.js` is a projection of each animal's `animation.json`. It keeps the page functional when opened from a local file. Update the projection alongside changes to the selected source clips. The browser uses optimized WebP derivatives recorded in the manifest. The original PNGs and source JSON remain in the asset library.

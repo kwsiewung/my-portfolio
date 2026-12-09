@@ -10,16 +10,6 @@
   --identity-mono: Consolas, "Liberation Mono", monospace;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.opening-copy .opening-role {
-  display: grid;
-  align-items: end;
-  width: clamp(218px, 28vw, 440px);
-  min-height: 2.45em;
-  color: var(--gold);
-  font: 650 clamp(1.22rem, 2.3vw, 2.18rem)/1.12 var(--body);
-  text-shadow: 0 2px 14px var(--deep);
-}
-.opening-role-visual { display: block; }
 .role-caret, .editor-caret { display: inline-block; width: 2px; height: .82em; margin-left: .17em; background: currentColor; vertical-align: -.02em; }
 .has-chapter-motion .role-caret, .has-chapter-motion .editor-caret { animation: caret-breath 1.04s ease-in-out infinite alternate paused; }
 [data-motion-visible] .role-caret, [data-motion-visible] .editor-caret { animation-play-state: running !important; }
@@ -167,7 +157,6 @@ html[data-ambient-paused] :is(.role-caret, .editor-caret, .identity-geometry spa
   .identity-output { inset: 78px 0 auto auto; width: 42%; max-width: 190px; }
   .identity-ghost img { object-position: 33% center; mask-image: linear-gradient(var(--white), transparent 69%); }
   .identity::after { background: linear-gradient(transparent 25%, var(--identity-sage) 74%); }
-  .opening-copy .opening-role { width: min(255px, 100%); }
 }
 @media (max-width: 350px) {
   .identity-editor { font-size: .73rem; }

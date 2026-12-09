@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening studies — Kiew Sie Wung</title>
+  <link rel="stylesheet" href="opening-playground.css">
+  <script src="opening-playground.js" defer></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div>
+      <p class="lab-label">Kiew Sie Wung · Portfolio</p>
+      <h1>Opening studies</h1>
+    </div>
+    <div class="lab-controls" aria-label="Preview controls">
+      <label>Viewport <select id="viewport">
+        <option value="">Fluid</option><option value="360">360 px</option><option value="390">390 px</option>
+        <option value="768">768 px</option><option value="1024">1024 px</option>
+        <option value="1440">1440 px</option><option value="1920">1920 px</option>
+      </select></label>
+      <button type="button" id="motion" aria-pressed="false">Pause motion</button>
+    </div>
+  </header>
+  <main>
+    <div class="lab-study">
+      <div><h2 id="study-title">01 · Editorial Cover</h2><p id="study-summary"></p></div>
+      <a href="#comparison">Compare directions ↓</a>
+    </div>
+    <div class="viewport-well">
+      <div id="stage" class="preview-stage" aria-labelledby="study-title"></div>
+    </div>
+    <section class="lab-notes" id="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Compare the eight openings</h2>
+      <p>Directed for frontend internship recruiters and game or multimedia teams. Explore each opening before choosing an implementation.</p>
+      <details class="evaluation">
+        <summary>Design evaluation</summary>
+        <p>Art-direction ratings from 1 to 5. Performance and accessibility ratings describe the layout’s design demands.</p>
+        <div class="evaluation-scroll" tabindex="0" aria-label="Design evaluation table">
+          <table>
+            <caption>Editorial design ratings for the opening studies</caption>
+            <thead><tr><th scope="col">Concept</th><th scope="col">Impact</th><th scope="col">Typography</th><th scope="col">Branding</th><th scope="col">Originality</th><th scope="col">Professional tone</th><th scope="col">Motion potential</th><th scope="col">Mobile</th><th scope="col">Portfolio fit</th><th scope="col">Performance</th><th scope="col">Accessibility</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01 Editorial Cover</th><td>5</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+              <tr><th scope="row">02 Studio Split</th><td>4</td><td>5</td><td>5</td><td>3</td><td>5</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+              <tr><th scope="row">03 Cinema Title</th><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4</td><td>4</td></tr>
+              <tr><th scope="row">04 Swiss Index</th><td>3</td><td>5</td><td>4</td><td>4</td><td>5</td><td>3</td><td>5</td><td>4</td><td>5</td><td>5</td></tr>
+              <tr><th scope="row">05 Personal Signature</th><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td></tr>
+              <tr><th scope="row">06 Image Imprint</th><td>5</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>3</td></tr>
+              <tr><th scope="row">07 Kinetic Outline</th><td>5</td><td>4</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+              <tr><th scope="row">08 Project Diptych</th><td>4</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4</td><td>5</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="comparison-list" id="comparison-list"></div>
+      <h3>Design references</h3>
+      <ul class="references">
+        <li>Let real project visuals carry the colour while the typography and navigation stay quiet. <a href="https://land-book.com/brunobalt">Bruno Baltazar on Landbook</a></li>
+        <li>Use a clear grid to organise an expressive title and project evidence. <a href="https://www.cssdesignawards.com/sites/creative-developer-portfolio/35579/">Henry Desroches on CSS Design Awards</a></li>
+        <li>Make movement part of the developer’s visual voice and concentrate it into a few moments. <a href="https://cssdesignawards.com/wotm/antoine-wodniack-portfolio/46614/">Antoine Wodniack on CSS Design Awards</a></li>
+        <li>Use an interaction that expresses the kind of work the portfolio presents. <a href="https://bruno-simon.com/">Bruno Simon’s portfolio</a></li>
+      </ul>
+    </section>
+  </main>
+  <nav class="proto-picker" aria-label="Prototype variants">
+    <span class="proto-picker-highlight" aria-hidden="true"></span>
+    <button class="proto-picker-item" aria-label="1 Editorial Cover" data-active aria-current="true">1</button>
+    <button class="proto-picker-item" aria-label="2 Studio Split">2</button>
+    <button class="proto-picker-item" aria-label="3 Cinema Title">3</button>
+    <button class="proto-picker-item" aria-label="4 Swiss Index">4</button>
+    <button class="proto-picker-item" aria-label="5 Personal Signature">5</button>
+    <button class="proto-picker-item" aria-label="6 Image Imprint">6</button>
+    <button class="proto-picker-item" aria-label="7 Kinetic Outline">7</button>
+    <button class="proto-picker-item" aria-label="8 Project Diptych">8</button>
+    <span class="proto-picker-divider" aria-hidden="true"></span>
+    <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+  </nav>
+  <noscript><p class="lab-notes">Enable JavaScript to compare the interactive opening previews.</p></noscript>
+</body>
+</html>

@@ -13,6 +13,12 @@ const dossierBody = dossier.querySelector('.dossier-body');
 const dossierImageButton = dossier.querySelector('.dossier-image-button');
 const dossierImage = dossierImageButton.querySelector('img');
 const dossierThumbs = dossier.querySelector('.dossier-thumbs');
+const dossierPage = dossier.querySelector('.dossier-page');
+const dossierChapters = dossier.querySelector('.dossier-chapters');
+const dossierProgress = dossier.querySelector('.dossier-progress');
+const dossierClose = dossier.querySelector('.dossier-close');
+const dossierMotion = dossier.querySelector('.dossier-motion');
+const siteMotion = document.querySelector('.motion-toggle');
 
 const revealWindows = {
   '.scene-title': [.43, .54],
@@ -34,6 +40,9 @@ const projects = [...work.querySelectorAll('.work-scene')].map((scene) => {
     details: scene.querySelector('.scene-details'),
     copy: source.querySelector('.case-copy'),
     gallery: [...source.querySelectorAll('[data-image]')],
+    summary: scene.querySelector('.scene-intro')?.textContent,
+    role: scene.querySelector('.scene-role')?.textContent,
+    technology: source.querySelector('.case-tech')?.textContent || scene.querySelector('.scene-tech')?.textContent,
     layers: Object.entries(revealWindows).map(([selector, range]) => [scene.querySelector(selector), range])
   };
 });
@@ -63,6 +72,13 @@ let visible = [];
 let shownProject = -1;
 let currentGallery = [];
 let imageIndex = 0;
+let dossierProject = 0;
+let dossierScrollFrame = 0;
+let galleryVersion = 0;
+let outgoingImage;
+let closeAnimation;
+let swipeStart;
+let lastSwipe = -Infinity;
 let opener;
 let savedScroll = 0;
 let locked = false;
@@ -226,15 +242,52 @@ if (canOpenDossier) {
   requestAnimationFrame(syncProjectHash);
 }
 
-function showImage(index) {
+function dossierCanAnimate() {
+  return !reduced.matches && !root.hasAttribute('data-ambient-paused');
+}
+
+function settleGallery() {
+  galleryVersion += 1;
+  outgoingImage?.remove();
+  outgoingImage = null;
+  dossierImage.getAnimations().forEach((animation) => animation.cancel());
+}
+
+function showImage(index, animate = true) {
+  settleGallery();
+  const previousIndex = imageIndex;
   imageIndex = (index + currentGallery.length) % currentGallery.length;
   const link = currentGallery[imageIndex];
   const name = link.querySelector('img').alt;
+  if (animate && imageIndex !== previousIndex && dossierCanAnimate() && dossierImage.complete && dossierImage.naturalWidth) {
+    outgoingImage = dossierImage.cloneNode();
+    outgoingImage.className = 'dossier-outgoing';
+    outgoingImage.alt = '';
+    outgoingImage.setAttribute('aria-hidden', 'true');
+    dossierImageButton.append(outgoingImage);
+  }
   dossierImage.src = link.href;
   dossierImage.alt = name;
-  dossier.querySelector('.dossier-caption').textContent = (imageIndex + 1) + ' / ' + currentGallery.length + ': ' + name;
+  dossier.querySelector('.dossier-caption').textContent = name;
+  dossier.querySelector('.dossier-image-count').textContent = String(imageIndex + 1).padStart(2, '0') + ' / ' + String(currentGallery.length).padStart(2, '0');
+  const secondary = dossier.querySelector('.dossier-secondary');
+  secondary.hidden = currentGallery.length < 2;
+  if (!secondary.hidden) secondary.src = currentGallery[(imageIndex + 1) % currentGallery.length].href;
   [...dossierThumbs.children].forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === imageIndex)));
   setImageExpanded(false);
+  if (!outgoingImage) return;
+  const version = galleryVersion;
+  const direction = Math.sign(index - previousIndex) || 1;
+  dossierImage.decode().then(() => {
+    if (version !== galleryVersion || !dossier.open || !outgoingImage) return;
+    const outgoing = outgoingImage;
+    const timing = { duration: 490, easing: 'cubic-bezier(.23, 1, .32, 1)' };
+    outgoing.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'translateX(' + -18 * direction + 'px) scale(.975)' }], timing)
+      .finished.then(() => outgoing.remove(), () => outgoing.remove());
+    dossierImage.animate([{ opacity: .2, transform: 'translateX(' + 22 * direction + 'px) scale(.98)' }, { opacity: 1, transform: 'scale(1)' }], timing);
+  }).catch(() => {
+    if (version === galleryVersion) settleGallery();
+  });
 }
 
 function setImageExpanded(expanded) {
@@ -244,13 +297,100 @@ function setImageExpanded(expanded) {
   dossierImageButton.scrollLeft = 0;
 }
 
-function openDossier(project, trigger) {
-  opener = trigger;
-  savedScroll = scrollY;
+const dossierChapterNames = {
+  overview: 'Project overview',
+  contribution: 'My contribution',
+  features: 'Key features',
+  development: 'Development process',
+  links: 'Project links'
+};
+
+function renderDossierText(project) {
+  const meta = dossier.querySelector('.dossier-meta');
+  meta.replaceChildren();
+  for (const [label, value] of [['Role', project.role], ['Technology', project.technology]]) {
+    if (!value) continue;
+    const item = document.createElement('div');
+    const term = document.createElement('dt');
+    const definition = document.createElement('dd');
+    term.textContent = label;
+    definition.textContent = value;
+    item.append(term, definition);
+    meta.append(item);
+  }
+
+  const content = new Map();
+  for (const paragraph of project.copy.children) {
+    if (paragraph.classList.contains('case-tech')) continue;
+    const key = paragraph.dataset.caseChapter || 'overview';
+    if (!content.has(key)) content.set(key, []);
+    content.get(key).push(paragraph.cloneNode(true));
+  }
+  const links = [...project.source.querySelectorAll('a:not([data-image])')].filter((link) => !project.copy.contains(link));
+  if (links.length) {
+    content.set('links', links.map((link) => {
+      const item = document.createElement('p');
+      item.append(link.cloneNode(true));
+      return item;
+    }));
+  }
+
+  const copy = dossier.querySelector('.dossier-copy');
+  copy.replaceChildren();
+  dossierChapters.replaceChildren();
+  const galleryLink = document.createElement('a');
+  galleryLink.href = '#dossier-screenshots';
+  galleryLink.textContent = 'Screenshots';
+  dossierChapters.append(galleryLink);
+  let chapterNumber = 0;
+  for (const [key, label] of Object.entries(dossierChapterNames)) {
+    if (!content.has(key)) continue;
+    const number = String(++chapterNumber).padStart(2, '0');
+    const section = document.createElement('section');
+    const heading = document.createElement('h3');
+    const ordinal = document.createElement('span');
+    const link = document.createElement('a');
+    section.id = 'dossier-' + key;
+    section.tabIndex = -1;
+    ordinal.setAttribute('aria-hidden', 'true');
+    ordinal.textContent = number;
+    heading.append(ordinal, label);
+    section.append(heading, ...content.get(key));
+    link.href = '#' + section.id;
+    link.textContent = number + ' · ' + label;
+    copy.append(section);
+    dossierChapters.append(link);
+  }
+
+  const contribution = dossier.querySelector('.dossier-contribution');
+  contribution.replaceChildren();
+  contribution.hidden = !project.role;
+  if (project.role) {
+    const heading = document.createElement('h3');
+    const role = document.createElement('p');
+    heading.textContent = 'Project role';
+    role.textContent = project.role;
+    contribution.append(heading, role);
+  }
+}
+
+function renderDossier(index) {
+  dossierProject = index;
+  const project = projects[index];
   currentGallery = project.gallery;
-  dossier.querySelector('h2').textContent = project.title;
+  dossier.dataset.theme = [...project.scene.classList].find((name) => name.startsWith('scene-')).slice(6);
+  const title = dossier.querySelector('#dossier-title');
+  if (dossier.dataset.theme === 'crafts') {
+    const accent = document.createElement('span');
+    accent.textContent = ' Crafts';
+    title.replaceChildren('Sarawak', accent);
+  } else title.textContent = project.title;
   dossier.querySelector('.dossier-category').textContent = project.category;
-  dossier.querySelector('.dossier-copy').replaceChildren(...[...project.copy.children].map((child) => child.cloneNode(true)));
+  dossier.querySelector('.dossier-summary').textContent = project.summary || '';
+  const number = String(index + 1).padStart(2, '0');
+  dossier.querySelector('.dossier-number').textContent = number;
+  for (const counter of dossier.querySelectorAll('.dossier-count')) counter.textContent = number + ' — ' + String(projects.length).padStart(2, '0');
+  renderDossierText(project);
   dossierThumbs.replaceChildren(...currentGallery.map((link, i) => {
     const button = document.createElement('button');
     const image = link.querySelector('img').cloneNode();
@@ -261,11 +401,103 @@ function openDossier(project, trigger) {
     button.append(image);
     return button;
   }));
-  showImage(0);
+  for (const control of dossier.querySelectorAll('[data-step]')) control.hidden = currentGallery.length < 2;
+  showImage(0, false);
+  for (const button of dossier.querySelectorAll('[data-project-step]')) {
+    const step = Number(button.dataset.projectStep);
+    const adjacent = projects[index + step];
+    button.hidden = !adjacent;
+    if (!adjacent) continue;
+    const thumbnail = adjacent.gallery[0].querySelector('img').cloneNode();
+    const text = document.createElement('span');
+    const direction = document.createElement('span');
+    const title = document.createElement('strong');
+    thumbnail.alt = '';
+    direction.className = 'dossier-direction';
+    direction.textContent = step < 0 ? '← Previous project' : 'Next project →';
+    title.textContent = adjacent.title;
+    text.append(direction, title);
+    button.replaceChildren(thumbnail, text);
+  }
+  dossierBody.scrollTop = 0;
+  if (dossier.open) {
+    if (dossierCanAnimate()) {
+      dossierPage.getAnimations().forEach((animation) => animation.cancel());
+      title.getAnimations().forEach((animation) => animation.cancel());
+      dossierPage.animate([{ opacity: .18 }, { opacity: 1 }], { duration: 470, easing: 'ease-out' });
+      title.animate([{ clipPath: 'inset(0 0 60% 0)', transform: 'translateY(8px)' }, { clipPath: 'inset(0)', transform: 'none' }],
+        { duration: 540, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+    }
+    title.focus({ preventScroll: true });
+  }
+  observeDossierChapters();
+  requestDossierProgress();
+}
+
+const dossierReveal = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.toggleAttribute('data-revealed', dossierCanAnimate());
+    observer.unobserve(entry.target);
+  }
+}, { root: dossierBody, threshold: .15 });
+
+function observeDossierChapters() {
+  dossierReveal.disconnect();
+  for (const section of dossier.querySelectorAll('.dossier-copy section')) dossierReveal.observe(section);
+}
+
+function requestDossierProgress() {
+  if (dossierScrollFrame || !dossier.open) return;
+  dossierScrollFrame = requestAnimationFrame(() => {
+    dossierScrollFrame = 0;
+    const span = dossierBody.scrollHeight - dossierBody.clientHeight;
+    dossierProgress.style.transform = 'scaleX(' + (span > 0 ? clamp(dossierBody.scrollTop / span) : 0) + ')';
+    const links = [...dossierChapters.querySelectorAll('a')];
+    const readLine = dossierBody.getBoundingClientRect().top + (innerWidth <= 790 ? 92 : 52);
+    const atEnd = span > 0 && dossierBody.scrollTop >= span - 2;
+    const active = atEnd ? links.at(-1) : links.findLast((link) => document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= readLine) || links[0];
+    const activeChanged = active && !active.hasAttribute('aria-current');
+    for (const link of links) {
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (activeChanged && innerWidth <= 790) {
+      const rail = dossierChapters.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.left < rail.left || item.right > rail.right) {
+        dossierChapters.scrollLeft += item.left - rail.left - 12;
+      }
+    }
+  });
+}
+
+function openDossier(project, trigger) {
+  opener = trigger;
+  savedScroll = scrollY;
+  renderDossier(projects.indexOf(project));
+  dossier.toggleAttribute('data-animate', dossierCanAnimate());
   locked = true;
   root.classList.add('dossier-open');
   dossier.showModal();
   dossierBody.scrollTop = 0;
+  requestDossierProgress();
+}
+
+function closeDossier() {
+  if (!dossier.open || closeAnimation) return;
+  if (!dossierCanAnimate()) {
+    dossier.close();
+    return;
+  }
+  dossier.setAttribute('data-closing', '');
+  const animation = dossier.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(14px) scale(.985)' }],
+    { duration: 190, easing: 'ease-in', fill: 'both' });
+  closeAnimation = animation;
+  const finish = () => {
+    if (dossier.open && closeAnimation === animation) dossier.close();
+  };
+  animation.finished.then(finish, finish);
 }
 
 if (canOpenDossier) {
@@ -285,6 +517,15 @@ if (canOpenDossier) {
   });
 
   dossier.addEventListener('close', () => {
+    closeAnimation?.cancel();
+    closeAnimation = null;
+    dossier.removeAttribute('data-closing');
+    dossierReveal.disconnect();
+    settleGallery();
+    dossierPage.getAnimations().forEach((animation) => animation.cancel());
+    dossier.querySelector('#dossier-title').getAnimations().forEach((animation) => animation.cancel());
+    cancelAnimationFrame(dossierScrollFrame);
+    dossierScrollFrame = 0;
     root.classList.remove('dossier-open');
     scrollTo(0, savedScroll);
     opener?.focus({ preventScroll: true });
@@ -295,12 +536,61 @@ if (canOpenDossier) {
     const control = event.target.closest('[data-step], [data-image-index]');
     if (control?.hasAttribute('data-step')) showImage(imageIndex + Number(control.dataset.step));
     if (control?.hasAttribute('data-image-index')) showImage(Number(control.dataset.imageIndex));
+    const adjacent = event.target.closest('[data-project-step]');
+    if (adjacent && !adjacent.hidden) renderDossier(dossierProject + Number(adjacent.dataset.projectStep));
+    if (event.target.closest('[data-dossier-back]')) closeDossier();
+  });
+  dossierClose.addEventListener('click', closeDossier);
+  dossier.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDossier();
+  });
+  dossierBody.addEventListener('scroll', requestDossierProgress, { passive: true });
+  addEventListener('resize', requestDossierProgress, { passive: true });
+  dossierBody.addEventListener('load', requestDossierProgress, true);
+  dossierChapters.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    event.preventDefault();
+    const target = document.getElementById(link.hash.slice(1));
+    const top = dossierBody.scrollTop + target.getBoundingClientRect().top - dossierBody.getBoundingClientRect().top;
+    target.focus({ preventScroll: true });
+    dossierBody.scrollTo({ top: top - (innerWidth <= 790 ? 55 : 12), behavior: dossierCanAnimate() ? 'smooth' : 'instant' });
+  });
+  dossierMotion.addEventListener('click', () => siteMotion.click());
+  addEventListener('ambientpreferencechange', () => {
+    const paused = siteMotion.hasAttribute('data-paused');
+    dossierMotion.hidden = reduced.matches;
+    dossierMotion.textContent = paused ? 'Resume motion' : 'Pause motion';
+    dossierMotion.setAttribute('aria-pressed', String(paused));
+    if (!dossierCanAnimate()) {
+      settleGallery();
+      dossierPage.getAnimations().forEach((animation) => animation.cancel());
+      dossier.querySelector('#dossier-title').getAnimations().forEach((animation) => animation.cancel());
+    }
   });
   dossierImageButton.addEventListener('click', () => {
+    if (performance.now() - lastSwipe < 350) return;
     setImageExpanded(dossierImageButton.getAttribute('aria-pressed') !== 'true');
+  });
+  dossierImageButton.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && dossierImageButton.getAttribute('aria-pressed') !== 'true') {
+      swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    }
+  });
+  dossierImageButton.addEventListener('pointercancel', () => { swipeStart = undefined; });
+  dossierImageButton.addEventListener('pointerup', (event) => {
+    if (!swipeStart || event.pointerId !== swipeStart.id) return;
+    const distance = event.clientX - swipeStart.x;
+    const vertical = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(distance) < 42 || Math.abs(distance) <= Math.abs(vertical) * 1.35) return;
+    lastSwipe = performance.now();
+    showImage(imageIndex + (distance < 0 ? 1 : -1));
   });
   dossier.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('.dossier-chapters')) return;
     if (dossierImageButton.getAttribute('aria-pressed') === 'true') return;
     event.preventDefault();
     showImage(imageIndex + (event.key === 'ArrowLeft' ? -1 : 1));

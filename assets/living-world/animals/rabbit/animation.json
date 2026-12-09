@@ -1,0 +1,155 @@
+{
+  "animalId": "rabbit",
+  "displayName": "Woodland Rabbit",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 40,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "hop",
+    "graze",
+    "alert",
+    "sleep"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 250,
+      "fps": 4.0,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "hop": {
+      "path": "hop.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 130,
+      "fps": 7.692308,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 40,
+      "productionStatus": "ready-for-review"
+    },
+    "run": {
+      "path": "run.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 80,
+      "fps": 12.5,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 108,
+      "productionStatus": "ready-for-review"
+    },
+    "eat-grass": {
+      "path": "eat-grass.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 200,
+      "fps": 5.0,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "ear-twitch": {
+      "path": "ear-twitch.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 140,
+      "fps": 7.142857,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "alert": {
+      "path": "alert.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 100,
+      "fps": 10.0,
+      "loop": false,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "jump": {
+      "path": "jump.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 120,
+      "fps": 8.333333,
+      "loop": false,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "sleep": {
+      "path": "sleep.png",
+      "frameWidth": 512,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 330,
+      "fps": 3.030303,
+      "loop": true,
+      "groundAnchor": {
+        "x": 256,
+        "y": 404
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

@@ -76,7 +76,7 @@ img { display: block; width: 100%; }
 .site-header nav { display: flex; gap: clamp(12px, 3vw, 38px); font-size: .9rem; }
 .site-header nav a { display: grid; min-height: 44px; align-content: center; }
 .site-header nav a:is(:hover, [aria-current]) { color: var(--gold); }
-.reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--gold); transform: scaleX(var(--page-progress, 0)); transform-origin: left; pointer-events: none; }
+.reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
 .chapter-nav {
   position: fixed; z-index: 9; right: 16px; top: 50%; translate: 0 -50%;
@@ -279,9 +279,6 @@ img { display: block; width: 100%; }
 }
 
 /* Works exhibition: independent layers and a native-scroll timeline. */
-.work-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; padding-block: var(--space) clamp(30px, 5vw, 64px); background: var(--white); }
-.work-heading h2 { font-size: clamp(4rem, 12vw, 11rem); }
-.work-heading p { max-width: 25ch; }
 .work-scene {
   --scene-bg: var(--deep);
   --scene-accent: var(--gold);
@@ -416,7 +413,6 @@ html.dossier-open { overflow-y: hidden; }
   .has-dossier .scene-portfolio .scene-copy { bottom: auto; top: 15%; }
 }
 @media (max-width: 699px) {
-  .work-heading { align-items: start; gap: 12px; }
   .scene-copy { max-width: 100%; }
   .works-meter { display: none; }
   .dossier { width: 100%; max-width: 100%; max-height: 100dvh; }
@@ -448,7 +444,7 @@ html.dossier-open { overflow-y: hidden; }
 .motion-toggle:hover { border-color: var(--gold); color: var(--white); }
 .wordmark-short { display: none; }
 .has-chapter-motion .site-header nav { margin-left: auto; }
-.identity, .experience, .work-heading, .capabilities, .education {
+.identity, .experience, .capabilities, .education {
   position: relative;
   isolation: isolate;
 }
@@ -461,14 +457,6 @@ html.dossier-open { overflow-y: hidden; }
   background: var(--linen);
   clip-path: polygon(0 0, 100% 0, 0 100%);
   transform-origin: top left;
-}
-.seam-frame {
-  inset: 0 13% auto auto;
-  width: min(53%, 750px);
-  height: clamp(22px, 4vw, 66px);
-  border: 1px solid var(--line);
-  border-top: 0;
-  transform-origin: top right;
 }
 .seam-pixels {
   inset: 0 0 auto auto;
@@ -607,7 +595,6 @@ body:has(.dossier[open]) .scene-atmosphere { animation-play-state: paused !impor
 
 [data-motion-seen].opening h1 { animation: name-settle var(--motion-heading) var(--ease-out) both; }
 [data-motion-seen].experience .experience-lead h2,
-[data-motion-seen].work .work-heading h2,
 [data-motion-seen].capabilities h2,
 [data-motion-seen].education h2 { animation: type-cut var(--motion-heading) var(--ease-out) both; }
 [data-motion-seen].experience .timeline li :is(time, h3, p),
@@ -634,14 +621,12 @@ body:has(.dossier[open]) .scene-atmosphere { animation-play-state: paused !impor
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .seam-diagonal { animation: diagonal-pass linear both; animation-timeline: view(); animation-range: entry 0% cover 33%; }
-    .seam-frame { animation: frame-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     .seam-pixels { animation: pixels-pass linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .seam-orbit { animation: orbit-open linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .seam-education { animation: education-wipe linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .seam-gold { animation: gold-pass linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .timeline::before { animation: timeline-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 80%; }
     @keyframes diagonal-pass { from { transform: scaleY(.1); } to { transform: scaleY(.62); } }
-    @keyframes frame-draw { from { transform: scaleX(.06); opacity: .35; } }
     @keyframes pixels-pass { from { transform: translateX(34%) scale(.72); opacity: .05; } }
     @keyframes orbit-open { from { transform: scaleX(.35); opacity: .08; } }
     @keyframes education-wipe { from { transform: scaleX(.18) scaleY(1.4); } to { transform: scaleX(1) scaleY(.38); } }

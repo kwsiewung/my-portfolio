@@ -1,0 +1,50 @@
+{
+  "animalId": "elephant",
+  "displayName": "Asian Elephant Calf",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 25,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "heavy-walk"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 300,
+      "fps": 3.333333,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "heavy-walk": {
+      "path": "heavy-walk.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 190,
+      "fps": 5.263158,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 25,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

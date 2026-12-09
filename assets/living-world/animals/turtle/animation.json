@@ -1,0 +1,105 @@
+{
+  "animalId": "turtle",
+  "displayName": "Woodland Turtle",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 12,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "slow",
+    "retract-head",
+    "extend-head",
+    "rest"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 250,
+      "fps": 4.0,
+      "loop": true,
+      "groundAnchor": {
+        "x": 207,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "slow-walk": {
+      "path": "slow-walk.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameDurationMs": 170,
+      "fps": 5.882353,
+      "loop": true,
+      "groundAnchor": {
+        "x": 207,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 12,
+      "productionStatus": "ready-for-review"
+    },
+    "retract-head": {
+      "path": "retract-head.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 120,
+      "fps": 8.333333,
+      "loop": false,
+      "groundAnchor": {
+        "x": 207,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "extend-head": {
+      "path": "extend-head.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 180,
+      "fps": 5.555556,
+      "loop": false,
+      "groundAnchor": {
+        "x": 207,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review",
+      "derivedFrom": "retract-head"
+    },
+    "rest": {
+      "path": "rest.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 350,
+      "fps": 2.857143,
+      "loop": true,
+      "groundAnchor": {
+        "x": 207,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

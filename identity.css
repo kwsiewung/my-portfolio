@@ -7,7 +7,6 @@
   --identity-code-call: #b4d9ca;
   --identity-code-string: #f0d4a0;
   --identity-stage-line: #84938a;
-  --identity-alert: #a92a34;
   --identity-mono: Consolas, "Liberation Mono", monospace;
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -125,42 +124,16 @@
 }
 @keyframes output-exit { to { opacity: 0; clip-path: polygon(8% 0, 100% 0, 100% 0, 100% 0); } }
 
-.identity-world { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
-.identity-world-back { z-index: 0; }
-.identity-world-front { z-index: 3; }
-.world-animal, .world-spark, .world-crumb, .world-ripple { position: absolute; top: 0; left: 0; }
-.world-animal { transform-origin: bottom center; }
-.world-ripple { width: 72px; height: 17px; margin: -8px 0 0 -36px; border: 2px solid var(--identity-gold); border-radius: 50%; }
-.animal-svg { display: block; overflow: visible; width: 100%; }
-.animal-foot, .animal-tail, .animal-ear, .animal-wing, .animal-trunk, .animal-knuckle { transform-box: fill-box; transform-origin: center; }
-.animal-foot { animation: animal-step var(--gait, 380ms) ease-in-out infinite alternate; }
-.animal-foot + .animal-foot { animation-direction: alternate-reverse; }
-.animal-knuckle { animation: animal-step var(--gait, 650ms) ease-in-out infinite alternate-reverse; }
-.world-animal[data-state="idle"] .animal-knuckle { animation-play-state: paused; }
-.world-animal[data-observing] .animal-knuckle { animation-play-state: paused; }
-.world-animal[data-gesture] .animal-knuckle { animation: animal-step 180ms ease-in-out 2 alternate; }
-.animal-tail, .animal-ear, .animal-trunk { animation: animal-tail 540ms ease-in-out infinite alternate; }
-.animal-wing { animation: animal-flap 210ms ease-in-out infinite alternate; }
-.world-animal:is([data-state="sniffing"], [data-state="eating"], [data-state="curling"], [data-state="idle"], [data-state="impactBounce"]) .animal-foot { animation-play-state: paused; }
-.world-animal:is([data-state="sniffing"], [data-state="eating"]) .animal-head { transform-box: fill-box; transform-origin: center; rotate: 13deg; translate: 0 2px; }
-.world-animal[data-state="curling"] .animal-svg { scale: .8 .76; clip-path: ellipse(37% 34% at 47% 64%); }
-.world-animal[data-animal="bird"]:is([data-state="idle"], [data-state="landing"]) .animal-wing { animation-play-state: paused; }
-.world-animal[data-state="fleeing"] .animal-foot, .world-animal[data-state="chasing"] .animal-foot { animation-duration: 150ms; }
+.world-animal { position: absolute; top: 0; left: 0; transform-origin: bottom center; }
+.animal-sprite { position: absolute; left: 50%; top: 100%; width: 0; height: 0; }
+.animal-sprite-cell { position: absolute; display: block; background-repeat: no-repeat; }
 .world-animal[data-alert]::after {
-  content: "!";
-  position: absolute;
-  top: -.9em;
-  left: 52%;
-  color: var(--identity-alert);
-  font: 850 clamp(1rem, 1.65vw, 1.6rem)/1 var(--body);
-  text-shadow: 0 0 3px var(--white);
+  content: "";
+  position: absolute; top: -12px; left: 56%; width: 17px; height: 25px;
+  background: url("assets/living-world/effects/startled-exclamation.webp") center / contain no-repeat;
 }
-.world-spark { color: var(--identity-gold); font: bold .9rem/1 var(--identity-mono); }
-.world-crumb { width: 4px; aspect-ratio: 1; border-radius: 50%; background: var(--identity-gold); }
-@keyframes animal-step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
-@keyframes animal-tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
-@keyframes animal-flap { from { transform: rotate(-38deg) scaleY(.6); } to { transform: rotate(26deg); } }
-
+.editor-enter { background: transparent; cursor: pointer; }
+.editor-enter:focus-visible { outline: 2px solid var(--identity-code-string); outline-offset: 3px; }
 [data-motion-seen].identity .identity-ghost { animation: identity-ghost-in 1120ms var(--ease-out) both; }
 [data-motion-seen].identity .identity-photo-group { animation: identity-photo-in 1220ms var(--ease-out) 210ms both; }
 [data-motion-seen].identity .identity-copy h2 > span > * { animation: identity-line-in 690ms var(--ease-out) both; animation-delay: 650ms; }
@@ -172,8 +145,8 @@
 .has-chapter-motion .identity-geometry span:nth-child(3) { animation: identity-particles 13s var(--ease-out) infinite alternate paused; }
 .has-chapter-motion .identity-ghost img { animation: identity-ghost-drift 24s ease-in-out infinite alternate paused; }
 .has-chapter-motion [data-motion-visible].identity :is(.identity-geometry span, .identity-ghost img) { animation-play-state: running; }
-html[data-ambient-paused] :is(.role-caret, .editor-caret, .identity-geometry span, .animal-foot, .animal-tail, .animal-wing, .animal-ear, .animal-trunk, .animal-knuckle, .identity-ghost img) { animation-play-state: paused !important; }
-.identity:not([data-world-running]) :is(.animal-foot, .animal-tail, .animal-wing, .animal-ear, .output-frame, .editor-enter, .animal-trunk, .animal-knuckle) { animation-play-state: paused !important; }
+html[data-ambient-paused] :is(.role-caret, .editor-caret, .identity-geometry span, .identity-ghost img) { animation-play-state: paused !important; }
+.identity:not([data-world-running]) :is(.output-frame, .editor-enter) { animation-play-state: paused !important; }
 @keyframes identity-ghost-in { from { opacity: .1; transform: scale(1.1); } }
 @keyframes identity-photo-in { from { clip-path: polygon(0 0, 0 0, 12% 100%, 0 100%); scale: .98; } to { clip-path: polygon(0 -2%, 101% -2%, 101% 103%, 0 103%); scale: 1; } }
 @keyframes identity-ghost-drift { from { transform: scale(1.07) translateX(-1%); } to { transform: scale(1.1) translateX(1%); } }
@@ -198,4 +171,25 @@ html[data-ambient-paused] :is(.role-caret, .editor-caret, .identity-geometry spa
 }
 @media (max-width: 350px) {
   .identity-editor { font-size: .73rem; }
+}
+
+.identity-lab {
+  --terminal-width: min(100%, 460px);
+  --drop-height: 60px;
+  --ground-padding: 18px;
+  min-height: 140px;
+}
+.identity-activity {
+  position: absolute;
+  inset: 0 0 0 calc(var(--terminal-width) + 12px);
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .identity-activity {
+    position: relative;
+    inset: auto;
+    height: calc(var(--drop-height) + var(--ground-padding) + 28px);
+  }
 }

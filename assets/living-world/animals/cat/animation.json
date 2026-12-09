@@ -1,0 +1,120 @@
+{
+  "animalId": "cat",
+  "displayName": "Cat",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 0,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "walk",
+    "run",
+    "sit",
+    "sleep",
+    "look-around"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "fps": 4,
+      "loop": true,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "productionStatus": "ready-for-review"
+    },
+    "walk": {
+      "path": "walk.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameDurationMs": 110,
+      "fps": 9.090909,
+      "loop": true,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 38,
+      "productionStatus": "ready-for-review"
+    },
+    "run": {
+      "path": "run.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "frameDurationMs": 80,
+      "fps": 12.5,
+      "loop": true,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 98,
+      "productionStatus": "ready-for-review"
+    },
+    "sit": {
+      "path": "sit.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 150,
+      "fps": 6.666667,
+      "loop": false,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "sleep": {
+      "path": "sleep.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 300,
+      "fps": 3.333333,
+      "loop": true,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "look-around": {
+      "path": "look-around.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 200,
+      "fps": 5.0,
+      "loop": true,
+      "groundAnchor": {
+        "x": 354,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

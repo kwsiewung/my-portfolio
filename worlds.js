@@ -6,6 +6,7 @@
   const art = portal.querySelector('.worlds-art');
   const animals = portal.querySelector('.worlds-animals');
   const nextChapter = document.querySelector('.works-track');
+  const firstProject = nextChapter.querySelector('.works-first');
   const motionControl = document.querySelector('.motion-toggle');
   const compact = matchMedia('(max-width: 760px)');
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -419,7 +420,7 @@
     portal.toggleAttribute('data-zoom', mobile ? enabled : !reduced.matches);
     const height = view.offsetHeight;
     if (mobile) portal.style.setProperty('--mobile-view-height', height + 'px');
-    handoff = Math.max(1, portal.offsetHeight - height - (mobile ? innerHeight - headerHeight : height));
+    handoff = Math.max(1, mobile ? parseFloat(getComputedStyle(firstProject, '::after').height) || 0 : portal.offsetHeight - 2 * height);
     handoffStart = scrollY + nextChapter.getBoundingClientRect().top - headerHeight;
     measurePending = false;
   }

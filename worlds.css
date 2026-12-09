@@ -1,0 +1,162 @@
+.worlds {
+  --worlds-ink: #253728;
+  --worlds-paper: #f5ead3;
+  --worlds-outline: #fff2d7;
+  --worlds-muted: #4a5843;
+  --worlds-paper-edge: #ecdbb5;
+  --worlds-contact: #33271a85;
+  --worlds-ambient-shadow: #38413238;
+  --worlds-warm-light: #fff2bf;
+  --portal-height: calc(100svh - var(--header));
+  --handoff: clamp(280px, 54svh, 540px);
+  position: relative;
+  z-index: 2;
+}
+.worlds-view {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: var(--portal-height);
+  overflow: clip;
+  padding: 32px max(16px, (100% - 1460px) / 2);
+  background: var(--worlds-paper);
+  color: var(--worlds-ink);
+  pointer-events: none;
+}
+.worlds[data-zoom] {
+  height: calc(2 * var(--portal-height) + var(--handoff));
+  margin-bottom: calc(-1 * (var(--portal-height) + var(--handoff)));
+  pointer-events: none;
+}
+.worlds[data-zoom] .worlds-view {
+  position: sticky;
+  top: var(--header);
+  height: var(--portal-height);
+}
+.worlds[data-travel] .worlds-view {
+  will-change: opacity;
+}
+.worlds[data-travel] .worlds-stage { will-change: transform; }
+.worlds[data-complete] .worlds-view { visibility: hidden; }
+.worlds:not([data-travel], [data-complete]) .worlds-view { pointer-events: auto; }
+.worlds-heading {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1320px);
+  margin: 0 auto clamp(18px, 3vh, 34px);
+  padding-inline: clamp(10px, 3vw, 42px);
+}
+.worlds-heading h2 { font: 400 clamp(2rem, 4.3vw, 4rem)/1.08 var(--display); margin: 0 0 6px; text-wrap: balance; }
+.worlds-heading p { margin: 0; color: var(--worlds-muted); font-size: clamp(.85rem, 1.3vw, 1.05rem); }
+.worlds-stage { position: relative; width: min(100%, 1350px); aspect-ratio: 900 / 286; margin-inline: auto; }
+.worlds-art, .worlds-animals, .worlds-foreground { position: absolute; inset: 0; }
+.worlds-stage { transform-origin: 37.5% 48%; }
+.worlds-stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.worlds-fallback {
+  position: absolute; inset: 0; margin: 0; display: grid; place-content: center;
+  color: var(--worlds-ink); font: 900 clamp(4rem, 21vw, 19rem)/1 var(--display);
+}
+.worlds[data-art] .worlds-fallback { display: none; }
+.worlds-glyph-outline { fill: none; stroke: var(--worlds-outline); stroke-width: 3.1; opacity: .94; }
+.worlds-paper-depth { fill: var(--worlds-paper-edge); stroke: var(--worlds-paper-edge); stroke-width: 3.2; }
+.worlds-material { opacity: .16; mix-blend-mode: multiply; }
+.worlds-glyph-base { fill: #7b7955; }
+.worlds-season-reveal { filter: drop-shadow(0 3px 2px var(--worlds-contact)) drop-shadow(0 7px 7px var(--worlds-ambient-shadow)); }
+.worlds-season-reveal[data-region="spring"] image:first-child { filter: saturate(1.13) contrast(1.04); }
+.worlds-atmosphere { opacity: .66; }
+.worlds-reaction image { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.worlds-water { transform-box: fill-box; transform-origin: center; animation: worlds-water 6s ease-in-out infinite paused; }
+.worlds[data-running] .worlds-water { animation-play-state: running; }
+.worlds-mobile-landscape { filter: saturate(.65) contrast(.87); opacity: .78; }
+.worlds-detail, .worlds-particle { transform-box: fill-box; transform-origin: center; animation-play-state: paused; }
+.worlds[data-running] :is(.worlds-detail, .worlds-particle) { animation-play-state: running; }
+.worlds-particle {
+  animation: worlds-fall var(--duration) linear var(--delay) infinite;
+  opacity: 0;
+}
+.worlds-sway { transform-origin: 50% 90%; animation: worlds-sway 7s ease-in-out var(--sway-delay, 0s) infinite alternate paused; }
+.worlds-cloud { animation: worlds-drift 22s ease-in-out infinite alternate paused; }
+.worlds-light { animation: worlds-light 27s ease-in-out infinite alternate paused; }
+.worlds-fog { animation: worlds-drift 33s ease-in-out -9s infinite alternate paused; }
+.worlds-seed { animation: worlds-seed 29s ease-in-out infinite paused; }
+.worlds-rustle { animation: worlds-rustle 22s ease-in-out infinite paused; }
+.worlds-snow-shed { opacity: 0; animation: worlds-snow-shed 24s ease-out -4s infinite paused; }
+.worlds-bud { animation: worlds-grow 29s ease-in-out infinite paused; }
+.worlds-rain { opacity: 0; transition: opacity 1700ms ease; }
+.worlds[data-rain][data-running] .worlds-rain { opacity: .64; }
+.worlds-animal { position: absolute; top: 0; left: 0; will-change: transform; }
+.worlds[data-entered] .worlds-backdrop { animation: worlds-details 850ms var(--ease-out) backwards; }
+.worlds[data-entered] .worlds-heading > * { animation: worlds-heading-in 620ms var(--ease-out) 120ms backwards; }
+.worlds[data-entered] .worlds-heading p { animation-delay: 210ms; }
+.worlds[data-entered] .worlds-season-reveal { animation: worlds-reveal 820ms var(--ease-out) var(--arrival) backwards; }
+.worlds[data-entered] .worlds-details { animation: worlds-details 850ms var(--ease-out) 670ms backwards; }
+.worlds[data-entered] .worlds-weather { animation: worlds-details 1s ease 950ms backwards; }
+.worlds[data-entered] .worlds-mobile-region:not([data-arrived]) :is(.worlds-season-reveal, .worlds-weather, .worlds-details) { animation: none; }
+.worlds[data-entered] .worlds-mobile-region[data-arrived] .worlds-season-reveal { animation-delay: 100ms; }
+.worlds[data-entered] .worlds-mobile-region[data-arrived] .worlds-details { animation-delay: 410ms; }
+.worlds[data-entered] .worlds-mobile-region[data-arrived] .worlds-weather { animation-delay: 620ms; }
+.worlds[data-running] .worlds-mobile-region:not([data-in-view]) :is(.worlds-detail, .worlds-particle, .worlds-water) { animation-play-state: paused; }
+.worlds-season-reveal { transform-box: fill-box; }
+@keyframes worlds-heading-in { from { clip-path: inset(100% 0 0); transform: translateY(9px); } }
+@keyframes worlds-reveal { from { transform: translate(var(--entry-x), var(--entry-y)) scale(.965); clip-path: inset(0 0 15%); opacity: 0; } }
+@keyframes worlds-water { 0%, 100% { transform: scale(.86); opacity: 0; } 45% { transform: scale(1.08); opacity: .29; } 78% { transform: scale(1.2); opacity: .09; } }
+@keyframes worlds-details { from { opacity: 0; } }
+@keyframes worlds-fall {
+  0% { transform: translate(0, -12px) rotate(var(--angle)); opacity: 0; }
+  19% { opacity: .88; }
+  81% { opacity: .75; }
+  100% { transform: translate(var(--wind), 122px) rotate(calc(var(--angle) + 62deg)); opacity: 0; }
+}
+@keyframes worlds-sway { from { rotate: -3deg; } to { rotate: 4deg; } }
+@keyframes worlds-drift { from { translate: -12px 0; } to { translate: 19px -3px; } }
+@keyframes worlds-light { from { opacity: .18; translate: -9px 0; } to { opacity: .53; translate: 12px 0; } }
+@keyframes worlds-seed { 0%, 19%, 86%, 100% { opacity: 1; } 34%, 70% { opacity: 0; } }
+@keyframes worlds-rustle { 0%, 68%, 84%, 100% { translate: 0 0; } 75% { translate: 2px -1px; } }
+@keyframes worlds-snow-shed { 0%, 70% { translate: 0 0; opacity: 0; } 73% { opacity: .64; } 82%, 100% { translate: 11px 39px; opacity: 0; } }
+@keyframes worlds-grow { 0%, 19%, 86%, 100% { opacity: 0; } 34%, 70% { opacity: 1; } }
+html[data-ambient-paused] .worlds[data-entered] .worlds-backdrop,
+html[data-ambient-paused] .worlds[data-entered] :is(.worlds-season-reveal, .worlds-details, .worlds-weather, .worlds-heading > *) { animation: none; }
+@media (max-width: 760px) {
+  .worlds { --handoff: clamp(160px, 26svh, 235px); --winter-overlap: clamp(275px, 65svh, 610px); }
+  .worlds-view { min-height: auto; padding: clamp(38px, 8vw, 64px) 0 0; }
+  .worlds-heading { margin: 0 auto 12px; padding-inline: clamp(20px, 6vw, 44px); }
+  .worlds-stage { width: 100%; }
+  .worlds[data-art] .worlds-stage { aspect-ratio: 420 / 945; transform: none; }
+  .worlds[data-art][data-zoom] {
+    height: calc(var(--mobile-view-height, 1100px) + var(--portal-height) + var(--handoff));
+    margin-bottom: calc(-1 * (var(--portal-height) + var(--handoff) + var(--winter-overlap)));
+  }
+  .worlds[data-art][data-zoom] .worlds-view {
+    height: auto;
+    top: calc(var(--header) + var(--winter-overlap) - var(--mobile-view-height, 1100px));
+    mask-image: linear-gradient(#000 calc(100% - 64px), transparent);
+  }
+  .worlds-mobile-region[data-season="winter"], .worlds-mobile-winter-scenery {
+    transform-box: view-box;
+    transform-origin: 65% 86%;
+  }
+  .worlds[data-entered][data-travel] .worlds-mobile-region[data-season="winter"] .worlds-season-reveal { animation: none; }
+  .worlds[data-zoom] + .works-track .scene-crafts { min-height: calc(100svh - var(--header)); }
+}
+@media (max-width: 560px) {
+  .worlds-particle:nth-of-type(even) { display: none; }
+  .worlds-foreground .worlds-details image:nth-child(6n + 1) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .worlds[data-entered] :is(.worlds-detail, .worlds-particle, .worlds-season-reveal, .worlds-details, .worlds-weather, .worlds-heading > *),
+  .worlds[data-entered] .worlds-backdrop { animation: none; }
+  .worlds-particle, .worlds-bud, .worlds-rain, .worlds-animals, .worlds-water, .worlds-reaction { display: none; }
+}
+.worlds:not([data-running]) .worlds-particle { animation-play-state: paused; }
+.worlds-leaves .worlds-particle { --wind: var(--autumn-wind, 49px) !important; }
+.worlds-backdrop {
+  position: absolute; inset: 0; z-index: -1;
+  background: url("assets/living-world/backgrounds/panorama/landscape.webp") center bottom / 100% 80% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent 19%, #000 50%);
+  opacity: .69;
+  filter: saturate(.66) contrast(.86) blur(1.6px);
+}
+@media (max-width: 760px) {
+  .worlds[data-art] .worlds-backdrop { display: none; }
+}

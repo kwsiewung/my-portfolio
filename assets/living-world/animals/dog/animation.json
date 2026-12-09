@@ -1,0 +1,140 @@
+{
+  "animalId": "dog",
+  "displayName": "Woodland Puppy",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 40,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "walk",
+    "run",
+    "tail-wag",
+    "sit",
+    "playful-jump",
+    "sleep"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 250,
+      "fps": 4.0,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "walk": {
+      "path": "walk.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 120,
+      "fps": 8.333333,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 40,
+      "productionStatus": "ready-for-review"
+    },
+    "run": {
+      "path": "run.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 90,
+      "fps": 11.111111,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 105,
+      "productionStatus": "ready-for-review"
+    },
+    "tail-wag": {
+      "path": "tail-wag.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 110,
+      "fps": 9.090909,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "sit": {
+      "path": "sit.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 150,
+      "fps": 6.666667,
+      "loop": false,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "playful-jump": {
+      "path": "playful-jump.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "frameDurationMs": 120,
+      "fps": 8.333333,
+      "loop": false,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "sleep": {
+      "path": "sleep.png",
+      "frameWidth": 544,
+      "frameHeight": 448,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "frameDurationMs": 330,
+      "fps": 3.030303,
+      "loop": true,
+      "groundAnchor": {
+        "x": 272,
+        "y": 400
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

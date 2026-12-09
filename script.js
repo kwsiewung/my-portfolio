@@ -51,6 +51,7 @@ const workLink = navLinks.find((link) => link.hash === '#projects');
 const chapterLinks = [...document.querySelectorAll('.chapter-nav a')];
 const chapters = chapterLinks.map((link) => document.querySelector(link.hash));
 const timeline = [...document.querySelectorAll('.timeline li')];
+const readingProgress = document.querySelector('.reading-progress');
 
 let frame = 0;
 let headerHeight = 0;
@@ -159,7 +160,7 @@ function renderScroll() {
     }
   }
 
-  root.style.setProperty('--page-progress', progress);
+  readingProgress.style.transform = 'scaleX(' + progress + ')';
   root.toggleAttribute('data-in-works', chapter === work);
   if (chapter === work && document.activeElement.closest('.chapter-nav')) {
     workLink.focus({ preventScroll: true });

@@ -1,0 +1,114 @@
+{
+  "animalId": "mouse",
+  "displayName": "Mouse",
+  "masterReferencePath": "../../references/mouse-master.png",
+  "masterPath": null,
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 0,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "ground",
+    "cat-alert",
+    "flee",
+    "startled-jump"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "fps": 4,
+      "loop": true,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "productionStatus": "approved"
+    },
+    "walk": {
+      "path": "walk.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "fps": 10,
+      "loop": true,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 48,
+      "productionStatus": "approved"
+    },
+    "run": {
+      "path": "run.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "fps": 12.5,
+      "loop": true,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 114,
+      "productionStatus": "approved"
+    },
+    "sniff": {
+      "path": "sniff.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "fps": 5,
+      "loop": true,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    },
+    "alert": {
+      "path": "alert.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "fps": 10,
+      "loop": false,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "approved"
+    },
+    "look-back": {
+      "path": "look-back.png",
+      "frameWidth": 512,
+      "frameHeight": 384,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "fps": 5,
+      "loop": true,
+      "groundAnchor": {
+        "x": 348,
+        "y": 322
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "ready-for-review"
+    }
+  }
+}

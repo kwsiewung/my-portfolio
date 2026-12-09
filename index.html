@@ -7,8 +7,12 @@
   <title>Kiew Sie Wung | Frontend & Multimedia Portfolio</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="worlds.css">
   <script src="script.js" defer></script>
+  <script src="animal-clips.js" defer></script>
+  <script src="animal-art.js" defer></script>
   <script src="identity.js" defer></script>
+  <script src="worlds.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,24 +58,23 @@
     <section class="identity section-pad" id="about" aria-labelledby="identity-title">
       <div class="identity-ghost" aria-hidden="true"><img src="profile.jpeg" alt="" loading="lazy"></div>
       <div class="identity-geometry" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="identity-world identity-world-back" aria-hidden="true"></div>
       <figure class="identity-portrait">
         <div class="identity-photo-group">
           <img class="identity-scenery" src="profile.jpeg" alt="" width="1280" height="853" loading="lazy">
           <!-- <img class="identity-cutout" src="images/profileRemoveBackground.png" alt="Portrait of Kiew Sie Wung" width="1536" height="1024" loading="lazy"> -->
         </div>
       </figure>
-      <div class="identity-world identity-world-front" aria-hidden="true"></div>
       <div class="identity-copy">
         <h2 id="identity-title"><span><span>From business</span></span> <span><span>interfaces to</span></span> <span><em>playable worlds.</em></span></h2>
         <p>I started in frontend development, building interfaces for business applications in Kuching. At Universiti Malaysia Sarawak, I’m studying Multimedia Computing and exploring how software, visual design and gameplay work together.</p>
       </div>
       <div class="identity-lab" aria-label="Code to Life">
-        <div class="identity-editor" aria-hidden="true">
+        <div class="identity-editor">
           <div class="identity-editor-head"><span>Code to Life</span><span>studio.js</span></div>
-          <div class="identity-editor-body"><code><span class="editor-namespace">interface</span><span class="editor-method">.create</span><span class="editor-argument">("storefront");</span><span class="editor-caret"></span></code><kbd class="editor-enter">Enter</kbd></div>
+          <div class="identity-editor-body"><code aria-hidden="true"><span class="editor-namespace">interface</span><span class="editor-method">.create</span><span class="editor-argument">("storefront");</span><span class="editor-caret"></span></code><button class="editor-enter" type="button" aria-label="Run current Code to Life command" hidden>Enter</button></div>
         </div>
         <p class="visually-hidden">An illustrative code animation assembles a storefront and prototype, then brings an animated animal world to life.</p>
+        <div class="identity-activity" aria-hidden="true"></div>
         <div class="identity-output" aria-hidden="true"></div>
       </div>
     </section>
@@ -98,10 +101,19 @@
     </section>
 
     <section class="work" id="projects" aria-labelledby="work-title">
-      <div class="work-heading section-pad">
-        <span class="chapter-seam seam-frame" aria-hidden="true"></span>
-        <h2 id="work-title">Selected<br><em>work.</em></h2>
-        <p>Scroll through seven projects, from storefronts to playable worlds.</p>
+      <div class="worlds">
+        <div class="worlds-view">
+          <div class="worlds-backdrop" aria-hidden="true"></div>
+          <div class="worlds-heading">
+            <h2 id="work-title">Selected work</h2>
+            <p>Seven projects in web development, games and multimedia.</p>
+          </div>
+          <div class="worlds-stage" aria-hidden="true">
+            <p class="worlds-fallback">WORK</p>
+            <div class="worlds-art"></div>
+            <div class="worlds-animals"></div>
+          </div>
+        </div>
       </div>
       <div class="works-track" id="all-projects">
         <div class="works-stage">

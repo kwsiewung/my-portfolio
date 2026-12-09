@@ -1,0 +1,139 @@
+{
+  "animalId": "bird",
+  "displayName": "Woodland Bird",
+  "masterPath": "master.png",
+  "defaultFacing": "right",
+  "suggestedDisplayScale": 0.25,
+  "suggestedMovementSpeed": 0,
+  "movementSpeedUnits": "css-pixels-per-second",
+  "specialBehaviourTags": [
+    "flight",
+    "perch",
+    "circling"
+  ],
+  "productionStatus": "ready-for-review",
+  "animations": {
+    "idle": {
+      "path": "idle.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 3,
+      "rows": 2,
+      "frameCount": 6,
+      "fps": 4,
+      "loop": true,
+      "groundAnchor": {
+        "x": 286,
+        "y": 394
+      },
+      "suggestedMovementSpeed": 0,
+      "productionStatus": "approved"
+    },
+    "take-off": {
+      "path": "take-off.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "fps": 6.666667,
+      "frameDurationMs": 150,
+      "loop": false,
+      "groundAnchor": {
+        "x": 256,
+        "y": 394
+      },
+      "airAnchor": {
+        "x": 256,
+        "y": 208
+      },
+      "productionStatus": "ready-for-review"
+    },
+    "fly": {
+      "path": "fly.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "fps": 10.0,
+      "frameDurationMs": 100,
+      "loop": true,
+      "groundAnchor": null,
+      "airAnchor": {
+        "x": 256,
+        "y": 208
+      },
+      "productionStatus": "ready-for-review"
+    },
+    "glide": {
+      "path": "glide.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "fps": 5.0,
+      "frameDurationMs": 200,
+      "loop": true,
+      "groundAnchor": null,
+      "airAnchor": {
+        "x": 256,
+        "y": 208
+      },
+      "productionStatus": "ready-for-review"
+    },
+    "land": {
+      "path": "land.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 2,
+      "rows": 2,
+      "frameCount": 4,
+      "fps": 6.666667,
+      "frameDurationMs": 150,
+      "loop": false,
+      "groundAnchor": {
+        "x": 256,
+        "y": 394
+      },
+      "airAnchor": {
+        "x": 256,
+        "y": 208
+      },
+      "productionStatus": "ready-for-review"
+    },
+    "circling": {
+      "path": "circling.png",
+      "frameWidth": 512,
+      "frameHeight": 416,
+      "columns": 4,
+      "rows": 2,
+      "frameCount": 8,
+      "fps": 5.555556,
+      "frameDurationMs": 180,
+      "loop": true,
+      "groundAnchor": null,
+      "airAnchor": {
+        "x": 256,
+        "y": 208
+      },
+      "productionStatus": "ready-for-review",
+      "directionOrder": [
+        "right",
+        "away-right",
+        "away",
+        "away-left",
+        "left",
+        "toward-left",
+        "toward",
+        "toward-right"
+      ],
+      "trajectory": {
+        "type": "ellipse",
+        "bakedIntoSprites": false,
+        "periodMs": 1440
+      }
+    }
+  }
+}

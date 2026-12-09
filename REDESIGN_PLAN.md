@@ -15,7 +15,7 @@
 | GitHub Pages release preparation | The current Works build passed local HTTP checks under `/my-portfolio/` in Chromium. Earlier release checks included Microsoft Edge. |
 | Publication | Awaiting separate approval |
 
-Sarawak Crafts currently runs locally. Its public case study uses the supplied screenshots. Paw Heroes is presented as in development. A public résumé download and replacement project videos can be added when the owner provides publication-ready assets.
+Sarawak Crafts has an XAMPP prototype. Its case study includes the supplied screenshots, the confirmed technology stack and a clearly labelled localhost link. Paw Heroes is presented as in development. A public résumé download and replacement project videos can be added when the owner provides publication-ready assets.
 
 Playwright verified every Works timeline, forward and reverse travel, rapid wheel input, emulated touch, project jumps, all seven dialogs and 21 gallery images, exact scroll/focus restoration, reduced motion, and inline access without JavaScript. Hardware trackpad and real-device testing, Safari, Firefox and Edge verification for the latest Works changes remain pending.
 

@@ -116,6 +116,14 @@
 }
 .opening-image-plane img[data-current] { opacity: 1; }
 .opening-image-plane img[data-project="paw"] { transform: scale(1.12); transform-origin: 56% 23%; }
+.opening-image-plane img[data-project="ecosort"] {
+  object-fit: contain;
+  padding-block: 8svh 12svh;
+  background:
+    url("images/ecosort/waste-guide.png") 85% 45% / auto 61% no-repeat,
+    url("images/ecosort/history.png") 45% 45% / auto 61% no-repeat,
+    linear-gradient(115deg, var(--opening-deep), #35674e);
+}
 .opening-art::after {
   content: "";
   position: absolute;
@@ -220,6 +228,12 @@ html[data-ambient-paused] .opening[data-motion-seen] .opening-eyebrow::after { a
   }
   .opening-image-plane { inset: -1% -2% 10% -2%; }
   .opening-image-plane img { object-position: var(--opening-focus, 31% 26%); }
+  .opening-image-plane img[data-project="ecosort"] {
+    object-position: center top;
+    padding-block: 4svh 28svh;
+    background-position: 96% 15%, 4% 15%, center;
+    background-size: 31% auto, 31% auto, cover;
+  }
   .opening-art::after {
     background:
       linear-gradient(0deg, var(--opening-shadow) 9%, #09191ef3 31%, #09191ec9 47%, #09191e12 84%, #09191e4d),

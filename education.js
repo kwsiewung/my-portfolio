@@ -79,18 +79,21 @@
     const width = small ? 64 : 42;
     const left = center - width / 2;
     const right = center + width / 2;
-    const polygon = (a, b, y1, y2) =>
-      [[a + slant / 2, y1], [b + slant / 2, y1], [b - slant / 2, y2], [a - slant / 2, y2]];
+    const end = small ? scene.highlightEnd ?? 100 : 100;
+    const polygon = (a, b, y1, y2) => {
+      const shift = slant * (.5 - end / 100);
+      return [[a + slant / 2, y1], [b + slant / 2, y1], [b + shift, y2], [a + shift, y2]];
+    };
     scene.bright.layer.style.clipPath = 'polygon(' +
-      polygon(left, right, 0, 100).map(([x, y]) => x + '% ' + y + '%').join(',') + ')';
+      polygon(left, right, 0, end).map(([x, y]) => x + '% ' + y + '%').join(',') + ')';
     scene.dark.layer.style.clipPath = 'inset(' + settle * 8 + '% 0)';
     scene.dark.picture.style.transform = 'scale(' + mix(1, .978, settle) + ')';
     scene.bright.picture.style.transform = 'scale(' + mix(1, 1.028, settle) + ')';
     scene.dark.layer.style.opacity = .68 + .32 * out(p, 0, .18);
     scene.outline.style.opacity = settle * .53;
     const [main, accent] = scene.outline.children;
-    main.setAttribute('points', polygon(left - .6, right + .6, 1, 99).join(' '));
-    const [, top, bottom] = polygon(left, right + 1.2, 2.5, 97.5);
+    main.setAttribute('points', polygon(left - .6, right + .6, 1, small ? end : 99).join(' '));
+    const [, top, bottom] = polygon(left, right + 1.2, 2.5, small ? end : 97.5);
     accent.setAttribute('points', [[top[0] - 3, top[1]], top, bottom, [bottom[0] - 3, bottom[1]]].join(' '));
 
     scene.label.style.opacity = out(p, .48, .7) * (1 - exit);
@@ -205,6 +208,13 @@
   function resize() {
     const { width, height } = stage.getBoundingClientRect();
     slant = Math.min(26, height / Math.max(width, 1) * 24);
+    if (compact.matches && height) {
+      for (const scene of scenes) {
+        const gapCenter = (scene.chapter.querySelector('h3').getBoundingClientRect().bottom +
+          scene.details.getBoundingClientRect().top) / 2;
+        scene.highlightEnd = 100 * (gapCenter - scene.chapter.getBoundingClientRect().top) / height;
+      }
+    }
     if (ready && (!automatic || timer)) show(active);
   }
 
@@ -242,7 +252,9 @@
   resize();
   if (motionAllowed()) paintScene(0, 0);
   observer.observe(stage);
-  new ResizeObserver(resize).observe(stage);
+  const layoutObserver = new ResizeObserver(resize);
+  layoutObserver.observe(stage);
+  scenes.forEach(scene => layoutObserver.observe(scene.details));
   addEventListener('pagehide', stopClock);
   addEventListener('pageshow', syncPreference);
   Promise.allSettled(scenes.map(({ original }) => original.decode())).then(() => {

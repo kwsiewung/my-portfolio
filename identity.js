@@ -39,6 +39,7 @@
   const openingSlides = [
     { id: 'paw', src: 'images/unity1.jpg', alt: 'Paw Heroes alley puzzle concept board', title: 'Paw Heroes', meta: 'Level concept / In development', href: '#paw-heroes', focus: '31% 25%' },
     { id: 'crafts', src: 'images/sarawakcrafts1.png', alt: 'Sarawak Crafts storefront homepage', title: 'Sarawak Crafts', meta: 'E-commerce web application', href: '#sarawak-crafts', focus: '55% 34%' },
+    { id: 'ecosort', src: 'images/ecosort/home.png', alt: 'EcoSort recycling dashboard and waste guide', title: 'EcoSort', meta: 'Android recycling app', href: '#ecosort', focus: '66% 50%' },
     { id: 'sea', src: 'images/deepseacleaner2.jpg', alt: 'Deep Sea Cleaner gameplay', title: 'Deep Sea Cleaner', meta: 'Game development', href: '#deep-sea-cleaner', focus: '48% 35%' }
   ];
   const sequence = ['storefront', 'prototype', 'mouse', 'cat', 'turtle', 'rabbit', 'dog', 'elephant', 'bird'];

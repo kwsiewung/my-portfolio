@@ -2,7 +2,7 @@
 
 ## Concept
 
-The portfolio uses the chapter rhythm of a game showcase. A full-bleed crop of the Paw Heroes concept art opens the site. A desktop navigator links the eight chapters. Works is one exhibition with seven individually staged projects and a case study for each.
+The portfolio uses the chapter rhythm of a game showcase. A full-bleed crop of the Paw Heroes concept art opens the site. A desktop navigator links the eight chapters. Works is one exhibition with eight individually staged projects and a case study for each.
 
 ## Type, colour and layout
 
@@ -20,7 +20,7 @@ Use real screenshots and the supplied portrait. In Works, a masked background du
 ## Motion and interaction
 
 - The opening uses a two-line editorial name, with Kiew above Sie Wung, an ivory italic serif, and gold flourishes. The portrait settles from a mild zoom as it enters.
-- The desktop exhibition pins below the header. Native vertical scroll maps to seven consecutive project timelines. Each uses 510–680px for the animation and an additional 280px to hold the finished composition and its details action. On reversal, the same values run backwards. Only the active and incoming projects are rendered into view.
+- The desktop exhibition pins below the header. Native vertical scroll maps to eight consecutive project timelines. Each uses 510–680px for the animation and an additional 280px to hold the finished composition and its details action. On reversal, the same values run backwards. Only the active and incoming projects are rendered into view.
 - Each timeline starts with an image entrance, then introduces its background duplicate, foreground fragments, title, category, introduction, role, highlights, available technology and the details action. The action becomes available at 75% and stays available until 95%. Incoming art blends in from 91%.
 - The top progress line follows document progress. The Works meter shows the project number and total progress and offers a direct project selector. The floating chapter menu retires while Works is active to keep the composition clear. The main header remains available.
 - Use the strong ease-out curve `cubic-bezier(0.23, 1, 0.32, 1)` for brief state changes. Link indicators use 170ms and timeline marks use 180ms. Scroll-linked transforms follow the visitor’s actual position.
@@ -33,7 +33,9 @@ Pinning is enabled from 900px wide and 660px high when motion is allowed. Smalle
 
 ## Editorial project case studies
 
-One native dialog serves all seven projects. The header stays in view, with a reading line driven by the dialog scroll position. Existing case-study paragraphs supply the overview, contribution, features and development chapters where available. Technologies and role come from the project data. The footer switches to adjacent projects within the same dialog.
+EcoSort follows Sarawak Crafts and Paw Heroes and uses three portrait Android screens in its exhibition and eight original captures in its gallery.
+
+One native dialog serves all eight projects. The header stays in view, with a reading line driven by the dialog scroll position. Existing case-study paragraphs supply the overview, contribution, features and development chapters where available. Technologies and role come from the project data. The footer switches to adjacent projects within the same dialog.
 
 The desktop hero pairs editorial project information with an angled exhibition plate. Heritage craft, living storybook, cultural archive, underwater discovery, marine education, a workshop and a creative studio each have their own palette. The gallery keeps the actual image proportions, uses one secondary preview on larger screens and supports arrows, thumbnails, zoom and touch swipes. Mobile stacks the title, main screenshot and role information, with a horizontal chapter rail.
 
@@ -86,10 +88,10 @@ One visibility-scoped clock schedules brief summer rain and occasional illustrat
 | Opening | Two staggered name lines, drawing flourishes, six gold role titles and a gently lit project slideshow. | Next chapter leads to Identity and Explore my work leads to Selected Work. |
 | Identity | An enlarged ghost photo sits behind diagonal cuts of the original scenery and the supplied transparent portrait. Code to Life assembles concept previews and releases hand-painted sprite animals into a reserved area beside or below the terminal. | A diagonal sweep reveals the registered scenery and portrait together, then the headline enters line by line. |
 | Experience | Dates, headings and details enter in reading order. A halo marks the current stop. | A diagonal edge connects the light portrait scene to the dark timeline. |
-| Works | Four organic seasons cross the strokes of WORK, with secondary weather and occasional animals. The seven existing scroll timelines retain their 280px hold and dossiers. | The O opens into Sarawak Crafts on natural scroll and closes on reverse travel. |
+| Works | Four organic seasons cross the strokes of WORK, with secondary weather and occasional animals. The eight existing scroll timelines retain their 280px hold and dossiers. | The O opens into Sarawak Crafts on natural scroll and closes on reverse travel. |
 | Skills | The Creative Lab stages a code preview, a rabbit garden and a sample records terminal on one illustrated bench. | The parchment scene leads into the Leadership filmstrip. |
 | Leadership | Existing photo velocity and story reveals. | A curved trace echoes the preceding orbit. |
-| Education | Institution entries and verified grades appear as editorial text. Fine ledger rules drift independently. | A sage geometric wipe carries across the boundary. Leadership photography stays within its own chapter. |
+| Education | One viewport-triggered cinematic stage presents two photographic scenes with opposing full-height diagonal highlights. | The institutional wipe runs on time. Visitors continue into Contact through natural scrolling. |
 | Contact | A masked heading and staggered contact details over a slow gold orbit. | A gold rule expands across the chapter boundary. |
 
 An intersection observer marks first entrance and current visibility. CSS view timelines drive the reversible seams in supporting browsers. Ambient effects use separate targets or transform components and pause outside the viewport. **Pause motion** also stops the Leadership film and Identity world while preserving their positions. System reduced motion disables the decorative movement and entrance effects. Static seams and complete content remain available without animation. No additional animation dependencies are required.
@@ -99,3 +101,9 @@ Identity preserves both photograph files. The scenery and cutout share a 1280×8
 The Code to Life commands are allowlisted visual examples with a keyboard-accessible Enter button. One delta-time loop handles typing, actors and accents. The `ANIMAL_CONFIG` object at the top of `identity.js` sets the 4 to 8 second automatic interval, population limits, spawn durations, mobile drop height, ground padding and speed multiplier. Typing fits into the countdown. The terminal and the activity area share a row on desktop. On narrow screens the activity area sits directly below the terminal, with a gravity-style drop onto the shared ground line. When a mouse detects a cat, it runs away and shows a red illustrated exclamation mark. A walking cat slows briefly into its look-around animation, then resumes in the same direction. An elephant landing triggers a local bounce in nearby ground actors. The reaction is conveyed by sprite movement. Birds and elephants are impact-immune.
 
 The shared native sprite renderer uses the relevant frame width, height, grid, anchor and tempo from the asset library. The runtime metadata in `animal-clips.js` is a projection of each animal's `animation.json`. It keeps the page functional when opened from a local file. Update the projection alongside changes to the selected source clips. The browser uses optimized WebP derivatives recorded in the manifest. The original PNGs and source JSON remain in the asset library.
+
+## Education and contact
+
+Education presents Politeknik and UNIMAS in one unpinned stage. An IntersectionObserver starts the time-based sequence at 55% visibility and suspends it below 38%. The dark and bright layers start aligned. The dark layer trims 8% from each edge and scales to .978 while the highlight remains full height and settles at 1.028. Desktop devotes 3.5s to the first reveal, 4.2s to reading, and 1.2s to the institutional wipe. The mobile timings are 2.7s, 3.5s and .95s. The two scenes alternate automatically. Each school button restarts its own entrance and continues the loop. The original logo and chapter label share a row, followed by the two-line institution name, an italic programme line and compact study and achievement details. A feathered diagonal light sweeps behind each original-colour logo with its entrance, then settles at the angle of the photographic reveal. A fine ivory shadow follows the transparent mark. Title masks release fully after entrance to preserve descenders. Pause Motion and reduced motion show a settled scene with both institutions available through the controls. Without JavaScript, both articles are readable in document order. Photo positioning lives in education.css and timing lives in education.js.
+
+Contact pairs its display headline with a deep ocean panel. Availability, location, email and actions enter in reading order. The gold resume action opens the local PDF in a new tab. Outlined actions give access to the clipboard and profiles. The email remains directly usable through its mail link, and the reserved live region reports clipboard results. Two rings rotate at different speeds behind the panel. The global motion preference and viewport visibility govern the ambient layers in both chapters.

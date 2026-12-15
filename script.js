@@ -114,7 +114,10 @@ function paint(project, phase, mix, incoming) {
   scene.style.setProperty('--foreground', foreground * (1 - exit));
   scene.style.setProperty('--foreground-y', (24 * (1 - foreground) - 16 * exit) + 'px');
   scene.style.setProperty('--main-opacity', 1 - range(phase, .91, .98));
-  scene.style.setProperty('--text-exit', 1 - range(phase, .90, .96));
+  scene.style.setProperty('--scrim-in', range(phase, .24, .46));
+  const isPaw = scene.classList.contains('scene-paw');
+  const textExit = isPaw ? range(phase, .93, .98) : range(phase, .90, .96);
+  scene.style.setProperty('--text-exit', 1 - textExit);
   for (const [layer, [start, end]] of layers) {
     layer?.style.setProperty('--reveal', range(phase, start, end));
   }
@@ -138,7 +141,7 @@ function renderScroll() {
   const y = scrollY;
   const pageTravel = root.scrollHeight - innerHeight;
   const progress = pageTravel > 0 ? clamp(y / pageTravel) : 0;
-  const readingLine = headerHeight + 52;
+  const readingLine = headerHeight + Math.round(innerHeight * .25);
   const atEnd = progress >= .999;
   const current = atEnd ? navSections.at(-1) : navSections.findLast((section) => section.getBoundingClientRect().top <= readingLine);
   const chapter = atEnd ? chapters.at(-1) : chapters.findLast((section) => section.getBoundingClientRect().top <= readingLine);

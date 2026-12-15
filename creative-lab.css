@@ -128,7 +128,6 @@
   color: var(--site-text);
   box-shadow: 2px 6px 0 #533f2b65, inset 0 0 0 1px var(--lab-line);
   transform: rotate(-2.5deg);
-  transition: background-color 320ms ease, color 320ms ease;
 }
 .lab-web-preview[data-theme="ocean"] { --site-bg: #d1e6e9; --site-text: #213b49; --site-button: #bacfd7; }
 .lab-web-preview[data-theme="sunset"] { --site-bg: #f6dbc3; --site-text: #5d382a; --site-button: #edaf86; }
@@ -254,7 +253,11 @@ html[data-ambient-paused] .creative-lab :is(.lab-heading h2, .lab-eyebrow, .lab-
 }
 @media (max-width: 1120px) {
   .lab-bench { grid-template-columns: minmax(0, 650px); justify-content: center; gap: 27px; }
-  .lab-station { grid-template-rows: 300px auto; }
+  .lab-station { grid-template-rows: auto auto; }
+  .lab-web { min-height: 280px; }
+  .lab-game { height: clamp(175px, 34vw, 247px); }
+  .lab-game-tree { inset: 0 16% 13% 2%; }
+  .lab-data { padding-top: 14px; }
   .lab-apparatus { width: min(100%, 440px); justify-self: center; }
   .lab-apparatus::after { inset-inline: max(-70px, calc((440px - 100%) * -.5)); }
   .lab-station .lab-station-info { border-inline-width: 12px; }
@@ -264,13 +267,15 @@ html[data-ambient-paused] .creative-lab :is(.lab-heading h2, .lab-eyebrow, .lab-
 }
 @media (max-width: 480px) {
   .creative-lab { padding-inline: 13px; }
-  .lab-station { grid-template-rows: 275px auto; }
-  .lab-game { height: 230px; }
   .lab-editor-bar button, .lab-laptop select, .lab-data-form button, .lab-data-form input, .lab-preview-content button { min-height: 44px; }
   .lab-data-form input, .lab-laptop select { font-size: 16px; }
   .lab-records button { min-height: 34px; }
-  .lab-web-preview { right: 1%; top: 1%; }
-  .lab-laptop { width: 62%; margin-left: 2%; }
+  .lab-web { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 2px; }
+  .lab-web-preview { position: relative; inset: auto; justify-self: end; width: 61%; margin-inline-end: 4px; transform: none; }
+  .lab-preview-content { padding: 8px 10px; min-height: 0; }
+  .lab-laptop { width: 77%; margin-left: 4%; }
+  .lab-bird { top: 0; left: 16%; }
+  .lab-records :is(th, td):nth-child(2) { overflow-wrap: break-word; word-break: keep-all; }
   .lab-cat { right: 16%; }
   .creative-lab .lab-heading h2 { font-size: clamp(3.1rem, 13vw, 4.65rem); }
 }

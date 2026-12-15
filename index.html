@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected web, game and multimedia work by Kiew Sie Wung, a frontend developer and Multimedia Computing student at UNIMAS.">
   <title>Kiew Sie Wung | Frontend & Multimedia Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23101c24'/%3E%3Cpath d='M19 14v36m25-36L21 34m10-9 16 25' fill='none' stroke='%23dbc28f' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://kwsiewung.github.io/my-portfolio/">
+  <meta property="og:title" content="Kiew Sie Wung | Frontend &amp; Multimedia Portfolio">
+  <meta property="og:description" content="Selected web, game and multimedia work by Kiew Sie Wung, a frontend developer and Multimedia Computing student at UNIMAS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kwsiewung.github.io/my-portfolio/">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="education.css">
+  <script src="education.js" defer></script>
   <link rel="stylesheet" href="identity.css">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="worlds.css">
@@ -139,7 +147,7 @@
           <div class="worlds-backdrop" aria-hidden="true"></div>
           <div class="worlds-heading">
             <h2 id="work-title">Selected work</h2>
-            <p>Seven projects in web development, games and multimedia.</p>
+            <p>Eight projects in web and mobile development, games and multimedia.</p>
           </div>
           <div class="worlds-stage" aria-hidden="true">
             <p class="worlds-fallback">WORK</p>
@@ -175,7 +183,7 @@
               <p>SarawakMart is a storefront for Sarawak-inspired crafts. The project brings together product discovery, catalogue filtering, a shopping cart and an administration portal.</p>
               <p data-case-chapter="contribution">I set up the application architecture, coordinated development responsibilities across the team, and took primary responsibility for product CRUD and all admin dashboard functionality.</p>
               <p class="case-tech">HTML, CSS, JavaScript, Bootstrap, PHP (PDO), SQL and MySQL/MariaDB</p>
-              <p data-case-chapter="links"><a href="http://localhost/sarawak-crafts/">Open local prototype</a> · Requires the project's XAMPP setup.</p>
+              <p data-case-chapter="links">Local XAMPP prototype (PHP &amp; MySQL) &middot; <a href="https://github.com/kwsiewung">View profile on GitHub</a></p>
             </div>
             <div class="case-gallery">
               <a href="images/sarawakcrafts1.png" data-image><img src="images/sarawakcrafts1.png" loading="lazy" alt="SarawakMart storefront"><span>SarawakMart storefront</span></a>
@@ -218,6 +226,45 @@
             </div>
             </section>
           </article>
+          <article class="work-scene scene-ecosort" id="ecosort" aria-labelledby="ecosort-title">
+            <div class="scene-panel">
+              <div class="scene-art" aria-hidden="true">
+                <img class="scene-atmosphere" src="images/ecosort/earth.webp" loading="lazy" alt="">
+                <img class="scene-extra" src="images/ecosort/waste-guide.png" loading="lazy" alt="">
+                <img class="scene-inset" src="images/ecosort/history.png" loading="lazy" alt="">
+                <img class="scene-main" src="images/ecosort/home.png" loading="lazy" alt="">
+              </div>
+              <div class="scene-copy">
+                <h3 id="ecosort-title" class="scene-title"><span>03</span>EcoSort</h3>
+                <p class="scene-category">Android recycling app</p>
+                <p class="scene-intro">Look up how to sort an item, then log what you recycle.</p>
+                <p class="scene-role">Android development · TMT3703 coursework</p>
+                <p class="scene-highlight">Regional sorting advice, photo records and recycling history.</p>
+                <p class="scene-tech">Kotlin / Jetpack Compose / Room / Firebase</p>
+                <a class="scene-details" href="#ecosort-case">View details<span aria-hidden="true">&#8599;</span></a>
+              </div>
+            </div>
+            <section class="case-source section-pad" id="ecosort-case" aria-label="EcoSort case study">
+              <div class="case-copy">
+                <p>Which bin takes a plastic drink bottle? EcoSort answers that question based on where you live. The Android app connects a searchable sorting guide with a personal recycling log.</p>
+                <p data-case-chapter="features">The Waste Guide covers 54 items across six categories. Switch between Malaysia, Kuching and Singapore to compare preparation steps and disposal routes. For example, the same bottle can go in an orange bin in Malaysia or a blue mixed-recycling bin in Singapore.</p>
+                <p data-case-chapter="features">Open a record from the guide with the material already selected. Add a quantity, date and optional photo, then search, edit or delete entries in History. The dashboard summarises activity by item count and weight.</p>
+                <p data-case-chapter="features">Users can choose a profile avatar and schedule reminders. Nearby Centres demonstrates location search with sample centre data.</p>
+                <p data-case-chapter="development">Kotlin and Jetpack Compose power the interface. Room keeps guest records on the device. Firebase Authentication and Cloud Firestore support member accounts and cloud data. Members can copy guest records and photos into their account without duplicating existing record IDs.</p>
+                <p class="case-tech">Kotlin, Jetpack Compose, Room, Firebase Authentication, Cloud Firestore</p>
+              </div>
+              <div class="case-gallery">
+                <a href="images/ecosort/home.png" data-image><img src="images/ecosort/home.png" loading="lazy" alt="Home dashboard with recycling totals and recent activity"><span>Home dashboard with recycling totals and recent activity</span></a>
+                <a href="images/ecosort/waste-guide.png" data-image><img src="images/ecosort/waste-guide.png" loading="lazy" alt="Waste Guide with regional advice and six material categories"><span>Waste Guide with regional advice and six material categories</span></a>
+                <a href="images/ecosort/plastic.png" data-image><img src="images/ecosort/plastic.png" loading="lazy" alt="Plastic recycling entry with camera and gallery options"><span>Plastic recycling entry with camera and gallery options</span></a>
+                <a href="images/ecosort/paper.png" data-image><img src="images/ecosort/paper.png" loading="lazy" alt="Paper entry with quantity, units and date controls"><span>Paper entry with quantity, units and date controls</span></a>
+                <a href="images/ecosort/metal.png" data-image><img src="images/ecosort/metal.png" loading="lazy" alt="Metal entry showing an item validation message"><span>Metal entry showing an item validation message</span></a>
+                <a href="images/ecosort/history.png" data-image><img src="images/ecosort/history.png" loading="lazy" alt="Recycling history with category totals, search and record editing"><span>Recycling history with category totals, search and record editing</span></a>
+                <a href="images/ecosort/avatars.png" data-image><img src="images/ecosort/avatars.png" loading="lazy" alt="Profile avatar selection with illustrated materials"><span>Profile avatar selection with illustrated materials</span></a>
+                <a href="images/ecosort/early-home.png" data-image><img src="images/ecosort/early-home.png" loading="lazy" alt="Earlier dashboard with the original navigation icons"><span>Earlier dashboard with the original navigation icons</span></a>
+              </div>
+            </section>
+          </article>
           <article class="work-scene scene-heritage" id="shaa" aria-labelledby="shaa-title">
             <div class="scene-panel">
               <div class="scene-art" aria-hidden="true">
@@ -227,7 +274,7 @@
                 <img class="scene-extra" src="images/shaa2.jpg" loading="lazy" alt="">
               </div>
               <div class="scene-copy">
-                <h3 id="shaa-title" class="scene-title"><span>03</span>Sarawak Heritage Online Auction (SHAA)</h3>
+                <h3 id="shaa-title" class="scene-title"><span>04</span>Sarawak Heritage Online Auction (SHAA)</h3>
                 <p class="scene-category">Database coursework</p>
                 <p class="scene-intro">Online bidding for traditional Sarawak artifacts.</p>
                 <p class="scene-role">UNIMAS database coursework team.</p>
@@ -259,7 +306,7 @@
                 <img class="scene-inset" src="images/deepseacleaner1.jpg" loading="lazy" alt="">
               </div>
               <div class="scene-copy">
-                <h3 id="deep-sea-cleaner-title" class="scene-title"><span>04</span>Deep Sea Cleaner</h3>
+                <h3 id="deep-sea-cleaner-title" class="scene-title"><span>05</span>Deep Sea Cleaner</h3>
                 <p class="scene-category">2D graphics game</p>
                 <p class="scene-intro">Pilot a submarine through a 2D underwater cleanup.</p>
                 <p class="scene-role">Computer Graphics coursework team.</p>
@@ -291,7 +338,7 @@
                 <img class="scene-extra" src="images/java5.jpg" loading="lazy" alt="">
               </div>
               <div class="scene-copy">
-                <h3 id="life-below-water-title" class="scene-title"><span>05</span>SDG 14 - Life Below Water Quiz App</h3>
+                <h3 id="life-below-water-title" class="scene-title"><span>06</span>SDG 14 - Life Below Water Quiz App</h3>
                 <p class="scene-category">Educational desktop app</p>
                 <p class="scene-intro">An interactive marine conservation learning app.</p>
                 <p class="scene-role">University coursework team.</p>
@@ -325,7 +372,7 @@
                 <img class="scene-inset" src="images/python2.jpg" loading="lazy" alt="">
               </div>
               <div class="scene-copy">
-                <h3 id="python-applications-title" class="scene-title"><span>06</span>Python GUI Applications</h3>
+                <h3 id="python-applications-title" class="scene-title"><span>07</span>Python GUI Applications</h3>
                 <p class="scene-category">Desktop coursework</p>
                 <p class="scene-intro">Two desktop tools for students and text encoding.</p>
                 <p class="scene-role">University coursework team.</p>
@@ -356,7 +403,7 @@
                 <img class="scene-inset" src="images/portfolio2.png" loading="lazy" alt="">
               </div>
               <div class="scene-copy">
-                <h3 id="personal-portfolio-title" class="scene-title"><span>07</span>Personal Portfolio</h3>
+                <h3 id="personal-portfolio-title" class="scene-title"><span>08</span>Personal Portfolio</h3>
                 <p class="scene-category">Personal website</p>
                 <p class="scene-intro">The responsive first edition of this website.</p>
                 <p class="scene-role">Individual design and development.</p>
@@ -381,7 +428,7 @@
           </div>
           <div class="works-meter" hidden>
             <div class="works-current" aria-hidden="true">
-              <span class="works-count">01 / 07</span>
+              <span class="works-count">01 / 08</span>
               <span class="works-name">Sarawak Crafts</span>
             </div>
             <div class="works-progress" aria-hidden="true"><span></span></div>
@@ -389,6 +436,7 @@
               <select aria-label="Jump to project">
                 <option value="sarawak-crafts">Sarawak Crafts</option>
                 <option value="paw-heroes">Paw Heroes</option>
+                <option value="ecosort">EcoSort</option>
                 <option value="shaa">Sarawak Heritage Online Auction (SHAA)</option>
                 <option value="deep-sea-cleaner">Deep Sea Cleaner</option>
                 <option value="life-below-water">SDG 14 - Life Below Water Quiz App</option>
@@ -569,28 +617,70 @@
       </div>
     </section>
 
-    <section class="education section-pad" id="education" aria-labelledby="education-title">
-      <span class="chapter-seam seam-education" aria-hidden="true"></span>
-      <div class="education-rules" aria-hidden="true"><span class="ambient-layer"></span></div>
-      <h2 id="education-title">Education</h2>
-      <div class="education-list">
-        <article><p>Oct 2024 to Jul 2028 (expected)</p><h3>Universiti Malaysia Sarawak</h3><p>Bachelor in Computer Science (Multimedia Computing) with Honours</p><p>CGPA 3.64 / 4.00 · Dean’s List across multiple semesters</p></article>
-        <article><p>Jun 2019 to Oct 2022</p><h3>Politeknik Kuching Sarawak</h3><p>Diploma in Information Technology (Digital Technology)</p><p>CGPA 3.79 / 4.00 · Industrial Training: Excellent</p></article>
+    <section class="education" id="education" aria-labelledby="education-title">
+      <div class="education-stage">
+        <h2 id="education-title">Education</h2>
+        <article class="education-chapter education-foundation" aria-labelledby="education-politeknik">
+          <div class="education-scene">
+            <figure class="education-photo">
+              <img src="assets/education/politeknik-convocation.jpg" width="1706" height="1280" alt="Kiew Sie Wung in graduation attire at the 2023 Politeknik Kuching Sarawak convocation" decoding="async">
+              <figcaption>Politeknik Convocation, 2023</figcaption>
+            </figure>
+            <div class="education-copy">
+              <p class="education-chapter-label"><span>01</span> The Foundation</p>
+              <div class="education-logo"><img src="assets/education/politeknik-logo.png" width="457" height="161" alt="Politeknik Malaysia" decoding="async"></div>
+              <h3 id="education-politeknik"><span>Politeknik</span> <span>Kuching Sarawak.</span></h3>
+              <div class="education-details">
+                <p class="education-qualification">Diploma in Information Technology <span>(Digital Technology)</span></p>
+                <p class="education-period"><time datetime="2019-06">June 2019</time> – <time datetime="2022-10">October 2022</time> <span>Completed</span></p>
+                <p>Industrial Training: Excellent</p>
+                <p class="education-cgpa">CGPA 3.79 / 4.00</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="education-chapter education-degree" aria-labelledby="education-unimas">
+          <div class="education-scene">
+            <figure class="education-photo">
+              <img src="assets/education/unimas-deans-list.jpg" width="1536" height="2048" alt="Kiew Sie Wung receiving his Dean’s List certificate at Universiti Malaysia Sarawak" decoding="async">
+              <figcaption>UNIMAS Dean’s List Presentation</figcaption>
+            </figure>
+            <div class="education-copy">
+              <p class="education-chapter-label"><span>02</span> Beyond the Foundation</p>
+              <div class="education-logo"><img src="assets/education/unimas-logo.png" width="994" height="472" alt="UNIMAS" decoding="async"></div>
+              <h3 id="education-unimas"><span>Universiti</span> <span>Malaysia Sarawak.</span></h3>
+              <div class="education-details">
+                <p class="education-qualification">Bachelor in Computer Science <span>(Multimedia Computing) with Honours</span></p>
+                <p class="education-period"><time datetime="2024-10">October 2024</time> – <time datetime="2028-07">July 2028</time> (Expected) <span>Currently pursuing degree</span></p>
+                <p>Dean’s List — 3 out of 4 semesters</p>
+                <p class="education-cgpa">CGPA 3.64 / 4.00</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div class="education-controls" role="group" aria-label="Education scenes" hidden>
+          <button type="button" data-education-scene="0" aria-pressed="true">01 <span>Politeknik</span></button>
+          <button type="button" data-education-scene="1" aria-pressed="false">02 <span>UNIMAS</span></button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="closing section-pad" id="contact">
     <span class="chapter-seam seam-gold" aria-hidden="true"></span>
-    <div class="closing-orbit" aria-hidden="true"><span class="ambient-layer"></span></div>
-    <h2>Let’s work<br>together.</h2>
+    <div class="closing-orbit" aria-hidden="true"><span class="ambient-layer"></span><span class="ambient-layer"></span></div>
+    <h2>Let&rsquo;s work<br>together.</h2>
     <div class="contact-info">
-      <p>Available for industrial training<br><strong>1 February to 16 July 2027</strong></p>
+      <div class="contact-meta">
+        <p class="contact-availability"><span class="status-dot ambient-layer" aria-hidden="true"></span><span>Available for industrial training &middot; <strong>1 February to 16 July 2027</strong></span></p>
+        <p class="contact-location">Mukah / Kuching, Sarawak &middot; Malaysia</p>
+      </div>
       <a class="email" href="mailto:kwsiewung@gmail.com">kwsiewung@gmail.com</a>
       <div class="contact-actions">
+        <a class="resume-action" href="assets/Kiew-Sie-Wung-Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
+        <button class="copy-email" type="button" hidden>Copy email</button>
         <a href="https://github.com/kwsiewung">GitHub</a>
         <a href="https://www.linkedin.com/in/ksw0999-siewung/">LinkedIn</a>
-        <button class="copy-email" type="button" hidden>Copy email</button>
       </div>
       <p class="copy-status" aria-live="polite"></p>
     </div>

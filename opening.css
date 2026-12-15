@@ -121,7 +121,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--opening-shadow) 3%, #09191ef5 22%, #09191eb3 43%, #09191e28 73%, #09191e59),
+    linear-gradient(90deg, var(--opening-shadow) 12%, #09191efa 29%, #09191ee8 45%, #09191e75 63%, #09191e28 78%, #09191e59),
     linear-gradient(0deg, var(--opening-shadow), #09191e00 38%),
     radial-gradient(ellipse at 66% 35%, transparent 44%, #081519b8);
 }
@@ -208,6 +208,7 @@ html[data-ambient-paused] .opening[data-motion-seen] :is(.opening-art, .opening-
 html[data-ambient-paused] .opening[data-motion-seen] .opening-eyebrow::after { animation-duration: 1ms; animation-delay: 0ms; }
 
 @media (min-width: 1250px) {
+  .opening { padding-right: max(154px, var(--opening-gutter)); }
   .opening-frame figcaption { right: max(154px, var(--opening-gutter)); }
 }
 @media (max-width: 760px) {

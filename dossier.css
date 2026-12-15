@@ -319,3 +319,18 @@ html[data-ambient-paused] .dossier-secondary { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .dossier, .dossier::backdrop, .dossier *, .dossier *::before, .dossier *::after { animation: none !important; transition: none !important; }
 }
+
+.dossier[data-theme="ecosort"] {
+  --paper: #e7efdf;
+  --paper-light: #f6f8ef;
+  --accent: #165841;
+  --plate: #103d35;
+  --light: #8abd82;
+  --rule: #a4bba6;
+}
+.dossier[data-theme="ecosort"] .dossier-secondary { display: none; }
+.dossier[data-theme="ecosort"] .dossier-image-button[aria-pressed="false"] {
+  height: clamp(315px, 55dvh, 640px);
+  background: var(--plate);
+}
+.dossier[data-theme="ecosort"] .dossier-thumbs img { object-position: top; }

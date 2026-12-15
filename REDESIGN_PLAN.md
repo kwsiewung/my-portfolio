@@ -5,8 +5,8 @@
 | Existing site and content audit | Completed |
 | Style exploration and three interactive prototypes | Completed |
 | Scroll-driven creative direction | Approved |
-| Static scene architecture and all seven projects | Implemented |
-| Scroll choreography, motion alternatives and case-study interactions | Seven projects share a native vertical Works exhibition with separate case-study dialogs. |
+| Static scene architecture and all eight projects | Implemented |
+| Scroll choreography, motion alternatives and case-study interactions | Eight projects share a native vertical Works exhibition with separate case-study dialogs. |
 | Works visual review and browser verification | Chromium verified at 1440, 1024, 900, 768, 390 and 320 px. |
 | Leadership filmstrip | Seven authentic photos, resized WebP derivatives, a one-time entrance, ambient looping, and an accessible pause control. Chromium checked at 1440, 768, 390 and 320 px. |
 | Sitewide chapter motion | Eight chapter entrances, seven reversible scroll seams, offscreen-aware ambient motion, and a global pause control. Chromium checked at 1440, 1024, 768, 390 and 320 px. |
